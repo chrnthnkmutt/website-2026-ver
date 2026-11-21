@@ -1,7 +1,7 @@
 {
   "name": "personal-site",
   "version": "1.0.0",
-  "description": "Charunthon Limseelo \u2014 personal website",
+  "description": "Charunthon Limseelo — personal website",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -16,5 +16,8 @@
     "@fontsource/google-sans-code": "^5.3.2",
     "astro": "^7.3.8"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  }
 }
