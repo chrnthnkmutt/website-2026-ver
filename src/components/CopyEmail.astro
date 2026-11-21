@@ -1,0 +1,43 @@
+---
+import { ui, type Lang } from '../i18n';
+import { profile } from '../data/site';
+
+interface Props { lang: Lang; big?: boolean }
+const { lang, big = false } = Astro.props;
+const t = ui[lang].contact;
+---
+<button class:list={['copy-email', { big }]} type="button" data-copy={profile.email} data-copied={t.copied}>
+  <span class="addr">{profile.email}</span>
+  <span class="hint mono" data-hint>{t.copy}</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const hint = btn.querySelector<HTMLElement>('[data-hint]')!;
+    const original = hint.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy!);
+        hint.textContent = btn.dataset.copied!;
+        btn.classList.add('done');
+      } catch {
+        window.location.href = `mailto:${btn.dataset.copy}`;
+        return;
+      }
+      setTimeout(() => { hint.textContent = original; btn.classList.remove('done'); }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .copy-email {
+    font: inherit; color: var(--ink); background: none; cursor: pointer;
+    border: 0; border-bottom: 1px solid var(--line); padding: 0 0 2px;
+    display: inline-flex; align-items: baseline; gap: 10px; text-align: left;
+  }
+  .copy-email:hover { border-bottom-color: var(--ink); }
+  .copy-email .hint { color: var(--muted); font-size: 11.5px; }
+  .copy-email:global(.done) .hint { color: var(--ink); }
+  .big .addr { font-family: var(--serif); font-style: normal; font-weight: 500; font-size: clamp(33px, 6.6vw, 58px); line-height: 1.15; }
+  .big { flex-wrap: wrap; border-bottom-width: 1.5px; }
+</style>

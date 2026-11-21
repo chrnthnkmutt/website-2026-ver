@@ -1,0 +1,20 @@
+{
+  "name": "personal-site",
+  "version": "1.0.0",
+  "description": "Charunthon Limseelo \u2014 personal website",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch-assets": "node scripts/fetch-assets.mjs"
+  },
+  "keywords": [],
+  "author": "Charunthon Limseelo",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/google-sans": "^5.3.2",
+    "@fontsource/google-sans-code": "^5.3.2",
+    "astro": "^7.3.8"
+  },
+  "type": "module"
+}

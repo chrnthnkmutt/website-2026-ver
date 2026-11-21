@@ -1,0 +1,110 @@
+---
+/**
+ * Apple-style horizontal gallery: scroll-snap track, dot pager and ‹ › paddles.
+ * Put <li> children in the default slot.
+ */
+interface Props { count: number; label: string; prev: string; next: string; variant?: 'cards' | 'gallery' }
+const { count, label, prev, next, variant = 'cards' } = Astro.props;
+---
+<div class:list={['carousel', variant]} data-carousel role="region" aria-roledescription="carousel" aria-label={label}>
+  <ul class="track" data-track tabindex="0">
+    <slot />
+  </ul>
+  <div class="controls">
+    <div class="dots" role="tablist">
+      {Array.from({ length: count }, (_, i) => (
+        <button type="button" class="dot" data-dot={i} aria-label={`${i + 1} / ${count}`} aria-selected={i === 0 ? 'true' : 'false'} role="tab"><span /></button>
+      ))}
+    </div>
+    <div class="paddles">
+      <button type="button" class="paddle" data-prev aria-label={prev} disabled>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M20.5 11.5 14 18l6.5 6.5" /></svg>
+      </button>
+      <button type="button" class="paddle" data-next aria-label={next}>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="m15.5 11.5 6.5 6.5-6.5 6.5" /></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .carousel { position: relative; }
+  .track {
+    list-style: none; margin: 0;
+    display: flex; gap: 20px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: 8px var(--edge) 28px;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline-offset: -6px; }
+  .track > :global(li) { flex: none; scroll-snap-align: start; }
+
+  .controls {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 4px var(--edge) 0;
+  }
+  .dots {
+    display: flex; gap: 2px; padding: 8px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--card) 80%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .dot { background: none; border: 0; padding: 4px; cursor: pointer; }
+  .dot span {
+    display: block; width: 8px; height: 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 30%, transparent);
+    transition: width .45s cubic-bezier(.16,1,.3,1), background-color .3s;
+  }
+  .dot[aria-selected='true'] span { width: 28px; background: var(--ink); }
+  .paddles { display: flex; gap: 14px; }
+  .paddle {
+    width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    background: var(--card); color: var(--ink);
+    display: grid; place-items: center;
+    transition: opacity .3s, transform .2s, background-color .2s;
+  }
+  .paddle svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .paddle:hover:not(:disabled) { background: color-mix(in srgb, var(--card) 70%, var(--ink) 12%); }
+  .paddle:active:not(:disabled) { transform: scale(.94); }
+  .paddle:disabled { opacity: .38; cursor: default; }
+  .gallery .dots { display: none; }
+  .gallery .controls { justify-content: flex-end; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const items = Array.from(track.children) as HTMLElement[];
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+
+    const pad = () => parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
+    const current = () => {
+      const x = track.scrollLeft + pad();
+      let best = 0, dist = Infinity;
+      items.forEach((el, i) => { const d = Math.abs(el.offsetLeft - x); if (d < dist) { dist = d; best = i; } });
+      return best;
+    };
+    const go = (i: number) => {
+      const el = items[Math.max(0, Math.min(items.length - 1, i))];
+      track.scrollTo({ left: el.offsetLeft - pad(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const update = () => {
+      const i = current();
+      dots.forEach((d, j) => d.setAttribute('aria-selected', String(i === j)));
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      items.forEach((el, j) => el.classList.toggle('is-current', j === i));
+    };
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    let raf = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+</script>

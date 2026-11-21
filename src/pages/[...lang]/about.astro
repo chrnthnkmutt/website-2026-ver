@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui, langPaths, type Lang } from '../../i18n';
+import { profile, about, t } from '../../data/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = ui[lang].about;
+---
+<Base lang={lang} title={u.title}>
+  <header class="page-head">
+    <span class="label">./{ui[lang].nav.about}</span>
+    <h1 class="display reveal">{u.title}</h1>
+  </header>
+
+  <div class="grid">
+    <figure class="portrait">
+      {profile.photo
+        ? <img class="photo" src={profile.photo} alt={t(profile.name, lang)} width="900" height="1600" />
+        : <div class="plate" data-mark={t(profile.name, lang).slice(0, 1)}></div>}
+      <figcaption class="plate-cap mono muted"><span>Fig. 01</span><span>{t(profile.location, lang)}</span></figcaption>
+    </figure>
+
+    <div class="body">
+      <div class="prose">
+        {about.paragraphs.map((p) => <p>{t(p, lang)}</p>)}
+      </div>
+
+      <h2 class="label sub">{u.facts}</h2>
+      <dl class="facts">
+        {about.facts.map((f) => (<div><dt class="mono muted">{t(f.k, lang)}</dt><dd>{t(f.v, lang)}</dd></div>))}
+      </dl>
+
+      <h2 class="label sub">{u.elsewhere}</h2>
+      <ul class="off">
+        {about.offClock.map((o, i) => <li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span>{t(o, lang)}</li>)}
+      </ul>
+
+      <h2 class="label sub">{u.toolkit}</h2>
+      <p class="tk-lead muted">{u.toolkitLead}</p>
+      <dl class="toolkit">
+        {about.toolkit.map((g) => (
+          <div>
+            <dt class="mono muted">{t(g.group, lang)}</dt>
+            <dd><ul>{g.items.map((it) => <li>{it}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 64px); align-items: start; }
+  .portrait { margin: 0; position: sticky; top: 24px; aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+  .portrait .plate, .photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .photo { display: block; object-fit: cover; object-position: center 20%; filter: sepia(.12) saturate(.9); }
+  .plate-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; background: color-mix(in srgb, var(--cream, #EEE8DF) 82%, transparent); backdrop-filter: blur(6px); border-top: 1px solid var(--line); font-size: 12px; }
+  .tk-lead { margin: -4px 0 12px; font-size: 15px; }
+  .toolkit { margin: 0; border-top: 1px solid var(--line); }
+  .toolkit > div { display: grid; grid-template-columns: 170px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .toolkit dt { padding-top: 3px; }
+  .toolkit dd { margin: 0; }
+  .toolkit ul { list-style: none; margin: 0; padding: 0; font-size: 15.5px; }
+  .toolkit li + li { margin-top: 4px; }
+  @media (max-width: 560px) { .toolkit > div, .facts div { grid-template-columns: 1fr; gap: 2px; } }
+  .sub { margin: 44px 0 12px; }
+  .facts { margin: 0; border-top: 1px solid var(--line); }
+  .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { padding-top: 3px; }
+  .facts dd { margin: 0; }
+  .off { list-style: none; padding: 0; margin: 0; }
+  .off li { display: flex; gap: 16px; padding: 6px 0; }
+  .off .mono { padding-top: 3px; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .portrait { position: static; max-width: 320px; }
+  }
+</style>

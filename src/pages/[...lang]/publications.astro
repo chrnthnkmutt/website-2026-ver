@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui, langPaths, type Lang } from '../../i18n';
+import { papers, talks, type Publication } from '../../data/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = ui[lang].publications;
+
+const typeLabel: Record<string, Record<Lang, string>> = {
+  conference: { en: 'conf', th: 'ประชุมวิชาการ' },
+  journal: { en: 'journal', th: 'วารสาร' },
+  preprint: { en: 'preprint', th: 'ฉบับร่าง' },
+};
+export const kindLabel: Record<NonNullable<Publication['kind']>, Record<Lang, string>> = {
+  conference: { en: 'conference', th: 'งานประชุม' },
+  meetup: { en: 'meetup', th: 'มีตอัป' },
+  workshop: { en: 'workshop', th: 'เวิร์กช็อป' },
+  webinar: { en: 'webinar', th: 'ออนไลน์' },
+};
+// Authors are written with *Your Name* to highlight yourself.
+const authors = (s: string) => s.replace(/\*(.+?)\*/g, '<b>$1</b>');
+const month = (d?: string) => (d ? d.slice(0, 7).replace('-', '.') : '');
+---
+<Base lang={lang} title={u.title}>
+  <header class="page-head">
+    <span class="label">./{ui[lang].nav.publications} · {papers.length + talks.length}</span>
+    <h1 class="display reveal">{u.title}</h1>
+    <p class="lead">{u.lead}</p>
+    <p class="counts mono muted">{u.papers} {papers.length}  ·  {u.talks} {talks.length}</p>
+  </header>
+
+  <section class="section">
+    <h2 class="label head">§01 — {u.papers}</h2>
+    <table class="archive pubs">
+      <tbody>
+        {papers.map((p) => (
+          <tr>
+            <td class="yr">{p.year}</td>
+            <td>
+              <span class="ttl" lang="en">{p.title}</span>
+              <span class="by" set:html={authors(p.authors)} />
+              <em class="venue">{p.venue}</em>
+              {p.links && <span class="links mono">{p.links.map((l) => <a href={l.url}>[{l.label}]</a>)}</span>}
+            </td>
+            <td class="ty mono muted">{typeLabel[p.type][lang]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2 class="label head">§02 — {u.talks}</h2>
+    <table class="archive pubs">
+      <tbody>
+        {talks.map((p) => (
+          <tr>
+            <td class="yr">{month(p.date) || p.year}</td>
+            <td>
+              <span class="ttl" lang="en">{p.title}</span>
+              <em class="venue">{p.venue}</em>
+              {p.links && <span class="links mono">{p.links.map((l) => <a href={l.url}>[{l.label}]</a>)}</span>}
+            </td>
+            <td class="ty mono muted">{p.kind ? kindLabel[p.kind][lang] : ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</Base>
+
+<style>
+  .counts { margin-top: 14px; }
+  .head { margin: 0 0 16px; }
+  .ttl { display: block; font-weight: 700; font-size: 17.5px; line-height: 1.4; }
+  .by { display: block; font-size: 15px; margin-top: 4px; color: var(--muted); }
+  .by :global(b) { color: var(--ink); font-weight: 700; }
+  .venue { display: block; font-family: var(--serif); font-weight: 500; font-size: 19px; margin-top: 2px; }
+  .links { display: flex; gap: 10px; margin-top: 8px; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--ink); }
+  .ty { text-align: right; white-space: nowrap; width: 1%; padding-top: 17px; }
+  @media (max-width: 560px) { .ty { display: none; } }
+</style>
