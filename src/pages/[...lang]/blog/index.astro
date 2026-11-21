@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, href, langPaths, type Lang } from '../../../i18n';
+import { getPosts, formatDate, postHref } from '../../../content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = ui[lang].blog;
+const posts = getPosts(lang);
+const byYear = Object.entries(
+  posts.reduce<Record<string, typeof posts>>((acc, p) => {
+    (acc[p.date.getFullYear()] ??= []).push(p);
+    return acc;
+  }, {})
+).sort(([a], [b]) => Number(b) - Number(a));
+---
+<Base lang={lang} title={u.title}>
+  <header class="page-head">
+    <span class="label">./{ui[lang].nav.blog} · {posts.length}</span>
+    <h1 class="display reveal">{u.title}</h1>
+    <p class="lead">{u.lead}</p>
+  </header>
+
+  {byYear.map(([year, list]) => (
+    <section class="year">
+      <h2 class="label">{lang === 'th' ? Number(year) + 543 : year}</h2>
+      <ol class="index">
+        {list.map((p) => (
+          <li>
+            <a href={postHref(p, lang)} {...(p.data.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              <span class="n">{formatDate(p.date, 'en').slice(5)}</span>
+              <span><span class="t">{p.data.title}</span><span class="s">{p.data.summary}</span></span>
+              <span class="m">{p.data.external ? 'Medium ↗' : `${p.minutes} ${lang === 'th' ? 'นาที' : 'min'}`}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .year { display: grid; grid-template-columns: 96px 1fr; gap: 16px; margin-bottom: 40px; }
+  .year h2 { margin: 18px 0 0; }
+  .year :global(.index a) { grid-template-columns: 52px 1fr auto; }
+  @media (max-width: 560px) { .year { grid-template-columns: 1fr; gap: 8px; } .year h2 { margin: 0; } }
+</style>

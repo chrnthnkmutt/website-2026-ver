@@ -1,0 +1,65 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, href, type Lang } from '../../../i18n';
+import { getProjects } from '../../../content';
+
+export function getStaticPaths() {
+  return (['en', 'th'] as Lang[]).flatMap((lang) => {
+    const list = getProjects(lang);
+    return list.map((p, i) => ({
+      params: { lang: lang === 'en' ? undefined : 'th', slug: p.slug },
+      props: { lang, index: i, next: list[(i + 1) % list.length] },
+    }));
+  });
+}
+
+const { lang, index, next } = Astro.props as { lang: Lang; index: number; next: ReturnType<typeof getProjects>[number] };
+const u = ui[lang].projects;
+const project = getProjects(lang)[index];
+const { Content, data } = project;
+---
+<Base lang={lang} title={data.title} description={data.summary}>
+  <header class="page-head">
+    <a class="label back" href={href(lang, '/projects')}>← {u.back}</a>
+    <h1 class="display reveal">{data.title}</h1>
+    <p class="lead">{data.summary}</p>
+  </header>
+
+  <dl class="spec mono">
+    <div><dt>{u.year}</dt><dd>{data.year}</dd></div>
+    <div><dt>{u.role}</dt><dd>{data.role}</dd></div>
+    {data.stack && <div><dt>{u.stack}</dt><dd>{data.stack.join(' · ')}</dd></div>}
+    {data.repo && <div><dt>{u.code}</dt><dd><a href={data.repo} target="_blank" rel="noopener">GitHub ↗</a></dd></div>}
+  </dl>
+
+  <figure class="hero-fig">
+    {data.cover ? <img src={data.cover} alt={data.title} /> : <div class="plate" data-mark={data.title}></div>}
+    <figcaption class="plate-cap mono muted"><span>Pl. {String(index + 1).padStart(2, '0')}</span><span>{data.title}, {data.year}</span></figcaption>
+  </figure>
+
+  <article class="prose">
+    <Content />
+  </article>
+
+  {next && next.slug !== project.slug && (
+    <a class="next" href={href(lang, `/projects/${next.slug}`)}>
+      <span class="label">{u.next}</span>
+      <span class="h-serif">{next.data.title} →</span>
+    </a>
+  )}
+</Base>
+
+<style>
+  .back { text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  .spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 40px; padding: 14px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .spec dt { color: var(--muted); }
+  .spec dd { margin: 2px 0 0; }
+  .hero-fig { margin: 0 0 48px; }
+  .hero-fig .plate { aspect-ratio: 16 / 9; }
+  .hero-fig .plate::after { font-size: clamp(40px, 7.6vw, 70px); }
+  .hero-fig img { width: 100%; border: 1px solid var(--line); }
+  .next { display: flex; flex-direction: column; gap: 6px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); text-decoration: none; }
+  .next:hover .h-serif { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  @media (max-width: 560px) { .spec { grid-template-columns: 1fr 1fr; } }
+</style>

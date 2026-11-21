@@ -1,0 +1,7 @@
+---
+title: "SKILL.md is Also Applied with Microsoft Agent Framework"
+date: 2026-08-29
+summary: "SKILL.md ไม่ได้มีไว้แค่กับ coding agent: ใช้แนวคิดเดียวกันกับ Microsoft Agent Framework"
+tags: [ai-agents, python]
+external: https://medium.com/@boatchrnthn/skill-md-is-also-applied-with-microsoft-agent-framework-a360e91a5cc0
+---

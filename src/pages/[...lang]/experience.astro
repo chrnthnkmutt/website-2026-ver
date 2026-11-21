@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArchiveTable from '../../components/ArchiveTable.astro';
+import { ui, langPaths, type Lang } from '../../i18n';
+import { work, education, profile } from '../../data/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = ui[lang].experience;
+---
+<Base lang={lang} title={u.title}>
+  <header class="page-head">
+    <span class="label">./{ui[lang].nav.experience}</span>
+    <h1 class="display reveal">{u.title}</h1>
+    <p class="lead"><a class="mono" href={profile.cv}>↓ {u.cv}</a></p>
+  </header>
+
+  <section class="section">
+    <h2 class="label head">§01 — {u.work}</h2>
+    <ArchiveTable lang={lang} rows={work} />
+  </section>
+
+  <section class="section">
+    <h2 class="label head">§02 — {u.education}</h2>
+    <ArchiveTable lang={lang} rows={education} />
+  </section>
+</Base>
+
+<style>
+  .head { margin: 0 0 16px; }
+</style>

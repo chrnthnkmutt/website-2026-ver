@@ -1,0 +1,64 @@
+---
+import type { Lang } from '../i18n';
+import { t, type Row } from '../data/site';
+
+interface Props { lang: Lang; rows: Row[] }
+const { lang, rows } = Astro.props;
+const now = lang === 'th' ? 'ปัจจุบัน' : 'now';
+const end = (to: string) => (to === 'now' ? now : to);
+const years = (r: Row) => (!r.from ? end(r.to) : r.from === r.to ? r.from : `${r.from}–${end(r.to)}`);
+---
+<table class="archive">
+  <tbody>
+    {rows.map((r) => (
+      <tr>
+        <td class="yr">{years(r)}</td>
+        <td class="lg">
+          {(() => {
+            const inner = r.logo
+              ? <img src={`/logos/${r.logo}`} alt="" loading="lazy" decoding="async" />
+              : <span class="mark mono">{r.mark}</span>;
+            return r.url
+              ? <a class="tile" href={r.url} target="_blank" rel="noopener" aria-label={t(r.org, lang)} tabindex="-1">{inner}</a>
+              : <span class="tile">{inner}</span>;
+          })()}
+        </td>
+        <td>
+          <strong class="ttl">{t(r.title, lang)}</strong>
+          <span class="org">{r.url ? <a href={r.url} target="_blank" rel="noopener">{t(r.org, lang)}</a> : t(r.org, lang)}</span>
+          {r.note && <span class="note muted">{t(r.note, lang)}</span>}
+        </td>
+        <td class="place mono muted">{t(r.place, lang)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .archive :global(.yr) { width: 96px; min-width: 96px; }
+  @media (max-width: 560px) { .archive :global(.yr) { width: 72px; min-width: 72px; } }
+  .lg { width: 1%; padding-right: 8px; }
+  .tile {
+    display: grid; place-items: center; width: 112px; height: 60px; padding: 8px 12px;
+    border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+    text-decoration: none; color: var(--ink);
+  }
+  .tile img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    filter: grayscale(1); opacity: .72;
+    transition: filter .35s, opacity .35s;
+  }
+  .mark { letter-spacing: .14em; font-weight: 500; font-size: 13px; opacity: .6; transition: opacity .35s, color .35s; }
+  tr:hover .tile img, .tile:hover img, .tile:focus-visible img { filter: none; opacity: 1; }
+  tr:hover .mark, .tile:hover .mark { opacity: 1; }
+  :global(:root[data-theme='dark']) .tile { background: #EEE8DF; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .tile { background: #EEE8DF; } }
+  .ttl { font-weight: 700; display: block; }
+  .org { display: block; }
+  .note { display: block; font-size: 15px; margin-top: 4px; }
+  .place { text-align: right; white-space: nowrap; padding-top: 17px; width: 1%; }
+  @media (max-width: 560px) {
+    .place { display: none; }
+    .tile { width: 76px; height: 48px; padding: 6px 8px; }
+  }
+</style>

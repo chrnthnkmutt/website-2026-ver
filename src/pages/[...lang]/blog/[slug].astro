@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, href, type Lang } from '../../../i18n';
+import { getPosts, formatDate } from '../../../content';
+
+export function getStaticPaths() {
+  return (['en', 'th'] as Lang[]).flatMap((lang) =>
+    getPosts(lang).filter((p) => !p.data.external).map((p) => ({
+      params: { lang: lang === 'en' ? undefined : 'th', slug: p.slug },
+      props: { lang, slug: p.slug },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.props as { lang: Lang; slug: string };
+const u = ui[lang].blog;
+const post = getPosts(lang).find((p) => p.slug === slug)!;
+const { Content, data } = post;
+---
+<Base lang={lang} title={data.title} description={data.summary}>
+  <article>
+    <header class="page-head">
+      <a class="label back" href={href(lang, '/blog')}>← {u.back}</a>
+      <h1 class="display reveal">{data.title}</h1>
+      <p class="meta mono muted">
+        <time datetime={post.date.toISOString()}>{formatDate(post.date, lang)}</time>
+        <span>·</span><span>{post.minutes} {u.read}</span>
+      </p>
+      {data.tags && <ul class="tags">{data.tags.map((t) => <li>#{t}</li>)}</ul>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="end mono muted">— end —</p>
+  </article>
+</Base>
+
+<style>
+  .back { text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  .page-head .display { font-size: clamp(40px, 6.6vw, 62px); max-width: 18ch; }
+  .meta { display: flex; gap: 10px; margin: 22px 0 12px; }
+  .end { margin-top: 56px; letter-spacing: .2em; }
+</style>

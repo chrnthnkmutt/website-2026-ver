@@ -1,0 +1,119 @@
+---
+/**
+ * The hero "product shot": a vintage terminal window that types out who you are.
+ * It scales up as you scroll (data-scale) and starts typing when it enters the viewport.
+ */
+import type { Lang } from '../../i18n';
+import { profile, t } from '../../data/site';
+import { getProjects } from '../../content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const projects = getProjects(lang);
+
+type Line = { cmd?: string; out?: string; cls?: string };
+const lines: Line[] = [
+  { cmd: 'whoami' },
+  { out: `${t(profile.name, lang)} — ${t(profile.role, lang)}` },
+  { cmd: 'cat now.txt' },
+  ...profile.currently.map((c) => ({ out: `→ ${t(c, lang)}`, cls: 'dim' })),
+  { cmd: 'ls ~/projects' },
+  { out: projects.map((p) => `${(p.data.repo ?? p.slug).split('/').pop()}/`).join('   '), cls: 'cols' },
+  { cmd: 'open ./portfolio' },
+];
+
+// Timeline: each command types for ~45ms per char, outputs appear 250ms after.
+let clock = 0.5;
+const timed = lines.map((l) => {
+  const start = clock;
+  if (l.cmd) {
+    const dur = Math.max(0.35, l.cmd.length * 0.055);
+    clock += dur + 0.3;
+    return { ...l, start, dur, chars: l.cmd.length };
+  }
+  clock += 0.12;
+  return { ...l, start, dur: 0, chars: 0 };
+});
+const total = clock;
+const host = profile.handle;
+---
+<div class="stage" data-scale>
+  <div class="window" data-reveal-play>
+    <div class="titlebar">
+      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="title mono">{host} — zsh — 80×24</span>
+    </div>
+    <pre class="screen mono" aria-label={`${t(profile.name, lang)}, ${t(profile.role, lang)}`}>{timed.map((l) => (
+      l.cmd
+        ? <span class="ln" style={`--s:${l.start}s`}><span class="pr">{host} ~ %</span> <span class="typed" style={`--s:${l.start}s;--d:${l.dur}s;--n:${l.chars}`}>{l.cmd}</span>{'\n'}</span>
+        : <span class:list={['ln', 'out', l.cls]} style={`--s:${l.start}s`}>{l.out}{'\n'}</span>
+    ))}<span class="ln" style={`--s:${total}s`}><span class="pr">{host} ~ %</span> <span class="cursor">▍</span></span></pre>
+    <div class="glow" aria-hidden="true"></div>
+  </div>
+</div>
+
+<style>
+  .stage {
+    --p: 0;
+    max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter);
+    perspective: 1600px;
+  }
+  .window {
+    position: relative; overflow: hidden;
+    border-radius: 22px;
+    background: var(--deep);
+    color: var(--deep-ink);
+    box-shadow: var(--shadow), 0 40px 120px -40px rgb(44 54 90 / .45);
+    transform-origin: 50% 0;
+    transform: translateY(calc((1 - var(--p)) * 40px)) scale(calc(.84 + .16 * var(--p))) rotateX(calc((1 - var(--p)) * 8deg));
+    will-change: transform;
+  }
+  .titlebar {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    height: 40px; border-bottom: 1px solid color-mix(in srgb, var(--deep-ink) 12%, transparent);
+    background: color-mix(in srgb, var(--deep-ink) 4%, transparent);
+  }
+  .lights { position: absolute; left: 16px; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--beige); opacity: .9; }
+  .lights i:nth-child(2) { background: var(--cream); opacity: .55; }
+  .lights i:nth-child(3) { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cream) 55%, transparent); }
+  .title { font-size: 12px; color: var(--deep-muted); letter-spacing: .02em; }
+
+  .screen {
+    margin: 0; padding: clamp(20px, 3.4vw, 40px) clamp(20px, 3.6vw, 44px);
+    min-height: clamp(300px, 40vw, 470px);
+    font-size: clamp(12.5px, 1.45vw, 16px); line-height: 1.9;
+    white-space: pre-wrap; word-break: break-word;
+    color: var(--deep-ink);
+    letter-spacing: .02em; /* typed width below must add this to each 1ch */
+  }
+  .pr { color: var(--deep-muted); }
+  .dim { color: color-mix(in srgb, var(--deep-ink) 78%, var(--deep)); }
+  .cols { color: var(--beige); }
+  .cursor { display: inline-block; color: var(--cream); }
+  .glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgb(238 232 223 / .07), transparent 60%),
+      repeating-linear-gradient(to bottom, rgb(255 255 255 / .018) 0 1px, transparent 1px 3px);
+  }
+
+  /* Typing — only when JS is on and motion is OK; otherwise everything is simply shown. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .ln { opacity: 0; }
+    :global(html.js) .typed { display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; width: 0; }
+    :global(html.js) .window.play .ln { animation: show 0s linear var(--s) forwards; }
+    :global(html.js) .window.play .typed { animation: type var(--d) steps(var(--n)) var(--s) forwards; }
+    .window.play .cursor { animation: blink 1.05s steps(1) infinite; }
+    @keyframes show { to { opacity: 1; } }
+    @keyframes type { to { width: calc(var(--n) * (1ch + .02em) + .15ch); } }
+    @keyframes blink { 50% { opacity: 0; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .window { transform: none; }
+  }
+  @media (max-width: 640px) {
+    .window { border-radius: 16px; }
+    .title { display: none; }
+  }
+</style>

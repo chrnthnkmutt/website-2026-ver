@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, href, langPaths, type Lang } from '../../../i18n';
+import { getProjects } from '../../../content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = ui[lang].projects;
+const projects = getProjects(lang);
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base lang={lang} title={u.title}>
+  <header class="page-head">
+    <span class="label">./{ui[lang].nav.projects} · {projects.length}</span>
+    <h1 class="display reveal">{u.title}</h1>
+    <p class="lead">{u.lead}</p>
+  </header>
+
+  <ul class="gallery">
+    {projects.map((p, i) => (
+      <li class="reveal" style={`animation-delay:${i * 60}ms`}>
+        <a href={href(lang, `/projects/${p.slug}`)}>
+          {p.data.cover
+            ? <img class="cover" src={p.data.cover} alt="" loading="lazy" />
+            : <div class="plate" data-mark={p.data.title.slice(0, 1)}></div>}
+          <div class="plate-cap mono muted"><span>Pl. {pad(i)}</span><span>{p.data.year}</span></div>
+          <h2 class="ttl">{p.data.title} <span class="arrow">→</span></h2>
+          <p class="sum muted">{p.data.summary}</p>
+        </a>
+        {p.data.tags && <ul class="tags">{p.data.tags.map((t) => <li>{t}</li>)}</ul>}
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+  .gallery a { text-decoration: none; display: block; }
+  .cover { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border: 1px solid var(--line); }
+  .plate, .cover { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .gallery a:hover .plate, .gallery a:hover .cover { transform: translateY(-3px); }
+  .ttl { font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 14px 0 4px; }
+  .arrow { display: inline-block; font-weight: 400; transition: transform .2s; }
+  .gallery a:hover .arrow { transform: translateX(4px); }
+  .sum { margin: 0 0 12px; font-size: 15.5px; }
+  @media (max-width: 640px) { .gallery { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,308 @@
+---
+import Base from '../../layouts/Base.astro';
+import Terminal from '../../components/home/Terminal.astro';
+import Carousel from '../../components/home/Carousel.astro';
+import SocialIcons from '../../components/SocialIcons.astro';
+import Partners from '../../components/home/Partners.astro';
+import CopyEmail from '../../components/CopyEmail.astro';
+import { ui, href, langPaths, type Lang } from '../../i18n';
+import { profile, about, papers, talks, work, t } from '../../data/site';
+import { getPosts, getProjects, formatDate, postHref, isExternal } from '../../content';
+import '../../styles/home.css';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = ui[lang];
+const h = u.home;
+
+const projects = getProjects(lang);
+const posts = getPosts(lang);
+const latest = posts[0];
+
+/** `*word*` → serif accent, `|` → line break. Content comes from our own data files. */
+const accent = (s: string) =>
+  s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!)
+   .replace(/\*(.+?)\*/g, '<em class="ser">$1</em>')
+   .replace(/\|/g, '<br />');
+
+// Statement paragraph, split into words so it can light up word by word on scroll.
+const seg = new Intl.Segmenter(lang, { granularity: 'word' });
+const words = Array.from(seg.segment(t(about.statement, lang)), (s) => s.segment);
+const wordCount = words.length;
+
+// Years since joining Microsoft Learn Student Ambassadors (the "Ambassador" row in work).
+const mlsa = work.find((w) => w.title.en.includes('Ambassador'));
+const since = parseInt(mlsa?.from || String(new Date().getFullYear()), 10);
+const years = new Date().getFullYear() - since;
+const stats = [
+  { n: talks.length, label: h.stats.talks, eyebrow: `${talks.at(-1)?.year}–${talks[0]?.year}` },
+  { n: papers.length, label: h.stats.papers, eyebrow: 'IEEE' },
+  { n: projects.length, label: h.stats.projects, eyebrow: 'GitHub' },
+  { n: years, suffix: h.stats.plus, label: h.stats.years, eyebrow: `${h.stats.since} ${since}` },
+];
+
+// Research band: every paper, then the five most recent talks.
+const kindLabel = { conference: { en: 'Conference', th: 'งานประชุม' }, meetup: { en: 'Meetup', th: 'มีตอัป' }, workshop: { en: 'Workshop', th: 'เวิร์กช็อป' }, webinar: { en: 'Webinar', th: 'ออนไลน์' } } as const;
+const band = [
+  ...papers.map((p) => ({ ...p, tab: 'paper' as const, meta: `${p.year} · ${h.tabs[p.type as 'conference']}` })),
+  ...talks.slice(0, 5).map((p) => ({ ...p, tab: 'talk' as const, meta: `${(p.date ?? p.year).slice(0, 7).replace('-', '.')} · ${p.kind ? kindLabel[p.kind][lang] : h.tabs.talk}` })),
+];
+const bandTabs = ['all', 'paper', 'talk'] as const;
+const ext = (p: { data: { external?: string } }) => (p.data.external ? { target: '_blank', rel: 'noopener' } : {});
+const authors = (s: string) => s.replace(/\*(.+?)\*/g, '<b>$1</b>');
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base lang={lang} full>
+  <!-- Hero -->
+  <section id="overview" class="hero">
+    <div class="inner hero-copy">
+      <p class="hero-name">{t(profile.name, lang)}</p>
+      <h1 class="headline" set:html={accent(t(profile.headline, lang))} />
+      <p class="hero-sub">{t(profile.role, lang)} · {t(profile.location, lang)}</p>
+      <div class="ctas">
+        <a class="pill" href="#projects">{h.cta}</a>
+        <a class="more" href={href(lang, '/blog')}>{h.readBlog}</a>
+      </div>
+      <div class="hero-social"><SocialIcons /></div>
+    </div>
+    <Terminal lang={lang} />
+  </section>
+
+  <!-- Get the highlights -->
+  <section id="highlights" class="sec">
+    <div class="inner sec-head" data-reveal>
+      <h2 class="sec-title">{h.highlightsTitle}</h2>
+    </div>
+    <Carousel count={5} label={h.highlightsTitle} prev={h.prev} next={h.next}>
+      <li class="hl dark">
+        <p class="hl-copy"><span class="hl-eyebrow">{h.hl.now}</span> <strong>{t(profile.currently[0], lang)}</strong>{lang === 'en' ? '.' : ''}</p>
+        <div class="hl-art bars" aria-hidden="true">
+          {[38, 62, 48, 84, 70, 96, 58].map((v, i) => <span style={`--v:${v}%;--i:${i}`}></span>)}
+        </div>
+      </li>
+      <li class="hl">
+        <p class="hl-copy">{h.hl.talks[0]}<strong>{talks.length}{h.hl.talks[1]}</strong>{h.hl.talks[2]}</p>
+        <div class="hl-art paper" aria-hidden="true">
+          <span class="num">{talks.length}</span>
+          <span class="sheet s1"></span><span class="sheet s2"></span><span class="sheet s3"></span>
+        </div>
+      </li>
+      <li class="hl dark">
+        <p class="hl-copy">{h.hl.clock[0]}<strong>{h.hl.clock[1]}</strong>{h.hl.clock[2]}</p>
+        <div class="hl-art clock" aria-hidden="true">
+          <span class="ring"></span>
+          <span class="time mono" data-clock-big data-tz={profile.timezone}>--:--</span>
+          <span class="tz mono">UTC+07 · {h.hl.clockTail}</span>
+        </div>
+      </li>
+      {latest && (
+        <li class="hl">
+          <p class="hl-copy"><span class="hl-eyebrow">{h.hl.latest}</span> <strong>{formatDate(latest.date, lang)}</strong></p>
+          <a class="hl-art quote" href={postHref(latest, lang)} {...ext(latest)}>
+            <span class="mark">“</span>
+            <span class="q">{latest.data.title}</span>
+            <span class="more">{h.more}</span>
+          </a>
+        </li>
+      )}
+      <li class="hl dark">
+        <p class="hl-copy">{h.hl.shipped[0]}<strong>{projects.length}{h.hl.shipped[1]}</strong>{h.hl.shipped[2]}</p>
+        <div class="hl-art fan" aria-hidden="true">
+          {projects.slice(0, 3).map((p, i) => <span class="card" style={`--i:${i}`}><b>{p.data.title.slice(0, 1)}</b></span>)}
+        </div>
+      </li>
+    </Carousel>
+  </section>
+
+  <!-- Statement: bold lead-in, then words light up as you scroll -->
+  <section class="statement inner">
+    <p class="big" data-words style={`--p:0`}>
+      <strong>{t(about.lead, lang)}</strong>{' '}
+      {words.map((w, i) => <span class="w" style={`--i:${(i / wordCount).toFixed(4)}`}>{w}</span>)}
+    </p>
+    <a class="more" href={href(lang, '/about')} data-reveal>{h.more}</a>
+  </section>
+
+  <!-- Stat row -->
+  <section class="inner stats" aria-label="Numbers">
+    {stats.map((s, i) => (
+      <div class="stat" data-reveal style={`--d:${i * 90}ms`}>
+        <span class="stat-eyebrow mono">{s.eyebrow}</span>
+        <span class="stat-num"><span data-count={s.n}>{s.n}</span>{s.suffix}</span>
+        <span class="stat-label">{s.label}</span>
+      </div>
+    ))}
+  </section>
+
+  <!-- Projects: tile grid -->
+  <section id="projects" class="sec">
+    <div class="inner sec-head row" data-reveal>
+      <div>
+        <h2 class="sec-title">{h.projectsTitle}</h2>
+        <p class="sec-lead">{h.projectsLead}</p>
+      </div>
+      <a class="more" href={href(lang, '/projects')}>{h.allProjects}</a>
+    </div>
+    <div class="inner tiles">
+      {projects.slice(0, 3).map((p, i) => (
+        <a class:list={['tile', { feature: i === 0 }]} href={href(lang, `/projects/${p.slug}`)} data-reveal style={`--d:${i * 110}ms`}>
+          <div class="tile-copy">
+            <span class="tile-eyebrow mono">{p.data.year} · {p.data.role}</span>
+            <h3 class="tile-title">{p.data.title}</h3>
+            <p class="tile-sum">{p.data.summary}</p>
+            <span class="more">{h.more}</span>
+          </div>
+          <div class="tile-art">
+            {p.data.cover
+              ? <img src={p.data.cover} alt="" loading="lazy" />
+              : <div class="tile-plate" data-mark={p.data.title.slice(0, 1)}><span class="mono">Pl. {pad(i)}</span></div>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Research: dark band with segmented tabs -->
+  <section id="research" class="band">
+    <div class="inner sec-head" data-reveal>
+      <h2 class="sec-title">{h.researchTitle}</h2>
+      <p class="sec-lead">{h.researchLead}</p>
+    </div>
+    <div class="inner" data-reveal>
+      <div class="segmented" role="tablist" aria-label={h.researchTitle} data-tabs>
+        {bandTabs.map((k, i) => (
+          <button type="button" role="tab" data-tab={k} aria-selected={i === 0 ? 'true' : 'false'}>{h.tabs[k]}</button>
+        ))}
+      </div>
+    </div>
+    <ul class="inner pubs" data-tab-panel>
+      {band.map((p, i) => (
+        <li class="pub" data-type={p.tab} data-reveal style={`--d:${(i % 2) * 90}ms`}>
+          <span class="pub-meta mono">{p.meta}</span>
+          <h3 class="pub-title" lang="en">{p.title}</h3>
+          {p.tab === 'paper' && <p class="pub-by" set:html={authors(p.authors)} />}
+          <p class="pub-venue">{p.venue}</p>
+          {p.links && <div class="pub-links">{p.links.map((l) => <a class="chip mono" href={l.url}>{l.label}</a>)}</div>}
+        </li>
+      ))}
+    </ul>
+    <div class="inner band-foot" data-reveal>
+      <a class="more" href={href(lang, '/publications')}>{h.allPubs}</a>
+    </div>
+  </section>
+
+  <!-- Writing gallery -->
+  <section id="writing" class="sec">
+    <div class="inner sec-head row" data-reveal>
+      <h2 class="sec-title">{h.writingTitle}</h2>
+      <a class="more" href={href(lang, '/blog')}>{h.readBlog}</a>
+    </div>
+    <Carousel count={posts.length} label={h.writingTitle} prev={h.prev} next={h.next} variant="gallery">
+      {posts.map((p, i) => (
+        <li class="post">
+          <a href={postHref(p, lang)} {...ext(p)}>
+            <div class="post-art" data-mark={String(i + 1).padStart(2, '0')}>
+              <span class="mono">{isExternal(p) ? 'Medium ↗' : `${p.minutes} ${lang === 'th' ? 'นาที' : 'min'}`}</span>
+            </div>
+            <span class="post-date mono">{formatDate(p.date, lang)}</span>
+            <h3 class="post-title">{p.data.title}</h3>
+            <p class="post-sum">{p.data.summary}</p>
+          </a>
+        </li>
+      ))}
+    </Carousel>
+  </section>
+
+  <!-- Collaborators -->
+  <Partners label={h.partnersLabel} />
+
+  <!-- Closing CTA -->
+
+  <section class="closing inner" data-reveal>
+    <h2 class="headline small">{h.closing[0]}<em class="ser">{h.closing[1]}</em>{h.closing[2]}</h2>
+    <p class="hero-sub">{h.closingLead}</p>
+    <div class="ctas">
+      <a class="pill" href={href(lang, '/contact')}>{h.local.hello}</a>
+      <a class="pill ghost" href={profile.cv}>{h.cv}</a>
+    </div>
+    <div class="closing-mail"><CopyEmail lang={lang} /></div>
+  </section>
+</Base>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Reveal on scroll (+ start the terminal and count-ups when they appear)
+  const countUp = (el: HTMLElement) => {
+    const to = Number(el.dataset.count);
+    if (reduce || !to) { el.textContent = String(to); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 4))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target as HTMLElement;
+      el.classList.add('in', 'play');
+      setTimeout(() => el.classList.add('done'), 1700);
+      el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+  document.querySelectorAll('[data-reveal], [data-reveal-play], .hl, .post').forEach((el) => io.observe(el));
+
+  // 2. Scroll-linked progress: hero window scale + word-by-word statement
+  const scalers = Array.from(document.querySelectorAll<HTMLElement>('[data-scale]'));
+  const wordsEls = Array.from(document.querySelectorAll<HTMLElement>('[data-words]'));
+  const clamp = (v: number) => Math.max(0, Math.min(1, v));
+  const tick = () => {
+    const vh = innerHeight;
+    scalers.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--p', reduce ? '1' : clamp((vh - r.top) / (vh * 0.75)).toFixed(3));
+    });
+    wordsEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      // 0 when the paragraph's top reaches 85% of the viewport, 1 when its bottom reaches 45%.
+      const p = reduce ? 1 : clamp((vh * 0.85 - r.top) / (r.height + vh * 0.4));
+      el.style.setProperty('--p', p.toFixed(3));
+    });
+  };
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { tick(); queued = false; }); } }, { passive: true });
+  addEventListener('resize', tick);
+  tick();
+
+  // 3. Research tabs
+  const tabs = document.querySelector<HTMLElement>('[data-tabs]');
+  const panel = document.querySelector<HTMLElement>('[data-tab-panel]');
+  tabs?.addEventListener('click', (ev) => {
+    const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-tab]');
+    if (!btn || !panel) return;
+    tabs.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    const type = btn.dataset.tab;
+    panel.querySelectorAll<HTMLElement>('[data-type]').forEach((li, i) => {
+      const show = type === 'all' || li.dataset.type === type;
+      li.hidden = !show;
+      if (show && !reduce) { li.classList.remove('in'); void li.offsetWidth; li.style.setProperty('--d', `${i * 40}ms`); li.classList.add('in'); }
+    });
+  });
+
+  // 4. Big clock in the highlights card
+  const big = document.querySelector<HTMLElement>('[data-clock-big]');
+  if (big) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: big.dataset.tz, hour: '2-digit', minute: '2-digit', hour12: false });
+    const draw = () => {
+      big.innerHTML = fmt.format(new Date()).replace(':', '<i>:</i>');
+      const s = new Date().getSeconds();
+      big.parentElement?.style.setProperty('--sec', String(s / 60));
+    };
+    draw(); setInterval(draw, 1000);
+  }
+</script>

@@ -1,0 +1,60 @@
+---
+import { ui, type Lang } from '../i18n';
+import { profile, t as tr } from '../data/site';
+import { build } from '../build-info';
+import { formatDate } from '../content';
+import CopyEmail from './CopyEmail.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang].footer;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="label">{ui[lang].nav.contact}</p>
+        <CopyEmail lang={lang} />
+      </div>
+      <ul class="socials mono">
+        {profile.socials.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label} ↗</a></li>)}
+      </ul>
+    </div>
+
+    <p class="built muted">{t.built}</p>
+
+    <dl class="meta mono">
+      <div><dt>©</dt><dd>{build.date.getFullYear()} {tr(profile.name, lang)}</dd></div>
+      <div><dt>{t.updated}</dt><dd>{formatDate(build.date, 'en')}</dd></div>
+      <div><dt>{t.commit}</dt><dd><a href={`${profile.source}/commit/${build.commit}`}>{build.commit}</a></dd></div>
+      <div><dt>{t.source}</dt><dd><a href={profile.source}>github ↗</a></dd></div>
+      <div><dt>{t.local}</dt><dd><span data-clock data-tz={profile.timezone}>--:--:--</span> BKK</dd></div>
+    </dl>
+  </div>
+</footer>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-clock]');
+  if (el) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const tick = () => { el.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>
+
+<style>
+  .site-footer { margin-top: 96px; padding: 0 0 36px; }
+  .site-footer .wrap > .top { border-top: 1px solid var(--ink); padding-top: 32px; box-shadow: 0 -4px 0 -3px var(--line); }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+  .top .label { margin: 0 0 8px; }
+  .socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .socials a { text-decoration: none; color: var(--muted); }
+  .socials a:hover { color: var(--ink); }
+  .built { margin: 40px 0 14px; font-size: 14px; max-width: 520px; }
+  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; color: var(--muted); padding-top: 14px; border-top: 1px dashed var(--line); }
+  .meta div { display: flex; gap: 8px; }
+  .meta dt { opacity: .7; }
+  .meta dd { margin: 0; color: var(--ink); }
+  .meta a { text-decoration-color: var(--line); }
+</style>

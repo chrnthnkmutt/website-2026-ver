@@ -1,0 +1,91 @@
+---
+/**
+ * Auto-scrolling strip of organisations I've worked with.
+ * Logos are grey until hovered, then show their colours; each one links to the org's site.
+ * Drop logo files (SVG / transparent PNG) into public/logos/ using the names in data/site.ts.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { partners } from '../../data/site';
+
+interface Props { label: string }
+const { label } = Astro.props;
+
+const items = partners.map((p) => ({
+  ...p,
+  hasLogo: fs.existsSync(path.resolve('public/logos', p.logo)),
+}));
+---
+<section class="partners" aria-label={label}>
+  <p class="label cap">{label}</p>
+  <div class="marquee">
+    <div class="rail">
+      {[0, 1].map((copy) => (
+        <ul class="set" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {items.map((p) => (
+            <li>
+              <a href={p.url} target="_blank" rel="noopener" style={`--brand:${p.color}`} tabindex={copy === 1 ? -1 : undefined} aria-label={p.name}>
+                {p.hasLogo
+                  ? <img src={`/logos/${p.logo}`} alt="" loading="lazy" decoding="async" style={`height:${p.h}px`} />
+                  : <span class="name only">{p.name}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners { padding: clamp(56px, 8vw, 110px) 0 0; }
+  .cap { text-align: center; margin: 0 0 clamp(22px, 3vw, 34px); }
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .rail { display: flex; width: max-content; animation: slide 38s linear infinite; }
+  .marquee:hover .rail, .marquee:focus-within .rail { animation-play-state: paused; }
+  .set { display: flex; flex: none; list-style: none; margin: 0; padding: 0; }
+  .set li { flex: none; }
+  a {
+    display: flex; align-items: center; gap: 12px;
+    height: 64px; padding: 0 clamp(26px, 4vw, 52px);
+    color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  img {
+    display: block; width: auto; max-width: none;
+    filter: grayscale(1); opacity: .72;
+    transition: filter .35s, opacity .35s, transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .name {
+    font-weight: 600; font-size: 19px; letter-spacing: -0.01em;
+    color: color-mix(in srgb, var(--ink) 55%, transparent);
+    transition: color .35s;
+  }
+  a:hover img, a:focus-visible img { filter: none; opacity: 1; transform: scale(1.06); }
+  a:hover .name, a:focus-visible .name { color: var(--brand); }
+  /* Dark theme: no backdrop; logos are white until hovered, then a light chip fades in behind the full-colour logo */
+  a { border-radius: 14px; transition: background-color .35s; }
+  :global(:root[data-theme='dark']) a { margin: 0 10px; padding: 0 22px; }
+  :global(:root[data-theme='dark']) img { filter: brightness(0) invert(1); opacity: .62; }
+  :global(:root[data-theme='dark']) a:hover, :global(:root[data-theme='dark']) a:focus-visible { background: #EEE8DF; }
+  :global(:root[data-theme='dark']) a:hover img, :global(:root[data-theme='dark']) a:focus-visible img { filter: none; opacity: 1; }
+  :global(:root[data-theme='dark']) .name { color: color-mix(in srgb, #fff 62%, transparent); }
+  :global(:root[data-theme='dark']) a:hover .name { color: var(--brand); }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) a { margin: 0 10px; padding: 0 22px; }
+    :global(:root:not([data-theme='light'])) img { filter: brightness(0) invert(1); opacity: .62; }
+    :global(:root:not([data-theme='light'])) a:hover, :global(:root:not([data-theme='light'])) a:focus-visible { background: #EEE8DF; }
+    :global(:root:not([data-theme='light'])) a:hover img, :global(:root:not([data-theme='light'])) a:focus-visible img { filter: none; opacity: 1; }
+    :global(:root:not([data-theme='light'])) .name { color: color-mix(in srgb, #fff 62%, transparent); }
+    :global(:root:not([data-theme='light'])) a:hover .name { color: var(--brand); }
+  }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .rail { animation: none; width: auto; }
+    .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .set[aria-hidden] { display: none; }
+  }
+</style>
