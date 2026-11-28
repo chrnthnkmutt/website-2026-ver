@@ -51,8 +51,8 @@ const years = (r: Row) => (!r.from ? end(r.to) : r.from === r.to ? r.from : `${r
   .mark { letter-spacing: .14em; font-weight: 500; font-size: 13px; opacity: .6; transition: opacity .35s, color .35s; }
   tr:hover .tile img, .tile:hover img, .tile:focus-visible img { filter: none; opacity: 1; }
   tr:hover .mark, .tile:hover .mark { opacity: 1; }
-  :global(:root[data-theme='dark']) .tile { background: #EEE8DF; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .tile { background: #EEE8DF; } }
+  :global(:root[data-theme='dark']) .tile { background: #F2F7FF; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .tile { background: #F2F7FF; } }
   .ttl { font-weight: 700; display: block; }
   .org { display: block; }
   .note { display: block; font-size: 15px; margin-top: 4px; }
