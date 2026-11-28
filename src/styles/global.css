@@ -1,27 +1,33 @@
 /* ---------- Fonts ---------- */
 
 /* ---------- Tokens ---------- */
+/* Blueprint palette (from the slides deck). Light = chalk paper + navy ink,
+   dark = the blueprint itself. Amber is a highlighter, never body text. */
 :root {
   /* Palette */
-  --cream: #eee8df;
-  --beige: #c4bcb0;
-  --ocean: #2c365a;
+  --cream: #f2f7ff;        /* chalk */
+  --beige: #b8d6fa;        /* line blue */
+  --ocean: #0a2a57;        /* navy ink */
+  --blueprint: #1a4d96;
+  --deep-blue: #0f3b7a;
+  --grid: #3566ae;
+  --amber: #ffc857;
 
   --bg: var(--cream);
-  --surface: #e6dfd4;
+  --surface: #e3eefc;
   --ink: var(--ocean);
   --muted: color-mix(in srgb, var(--ocean) 68%, var(--cream));
   --line: var(--beige);
-  --accent: var(--ocean);
-  --grain-opacity: 0.07;
+  --accent: var(--amber);
+  --grain-opacity: 0.03;
 
   /* Homepage (Apple-style) surfaces */
-  --card: #f6f2ec;            /* lighter than the page, like Apple's grey tiles */
-  --deep: var(--ocean);       /* dark band */
+  --card: #ffffff;
+  --deep: var(--deep-blue);   /* dark band */
   --deep-ink: var(--cream);
   --deep-muted: var(--beige);
-  --deep-card: #36416a;
-  --shadow: 0 1px 2px rgb(44 54 90 / .04), 0 12px 40px -12px rgb(44 54 90 / .18);
+  --deep-card: var(--blueprint);
+  --shadow: 0 1px 2px rgb(10 42 87 / .05), 0 12px 40px -12px rgb(10 42 87 / .22);
 
   --sans: 'Google Sans', system-ui, sans-serif;
   --serif: 'Google Sans', system-ui, sans-serif; /* one family: display type is Google Sans too */
@@ -34,30 +40,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: var(--ocean);
-    --surface: #343f66;
+    --bg: var(--deep-blue);
+    --surface: #144488;
     --ink: var(--cream);
     --muted: var(--beige);
-    --line: color-mix(in srgb, var(--beige) 38%, var(--ocean));
-    --grain-opacity: 0.05;
-    --card: #343f66;
-    --deep: #222a47;
-    --deep-card: #2c365a;
-    --shadow: 0 1px 2px rgb(0 0 0 / .1), 0 16px 48px -16px rgb(0 0 0 / .45);
+    --line: var(--grid);
+    --grain-opacity: 0.025;
+    --card: var(--blueprint);
+    --deep: var(--ocean);
+    --deep-card: var(--deep-blue);
+    --shadow: 0 1px 2px rgb(0 8 30 / .2), 0 16px 48px -16px rgb(0 8 30 / .55);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: var(--ocean);
-  --surface: #343f66;
+  --bg: var(--deep-blue);
+  --surface: #144488;
   --ink: var(--cream);
   --muted: var(--beige);
-  --line: color-mix(in srgb, var(--beige) 38%, var(--ocean));
-  --grain-opacity: 0.05;
-  --card: #343f66;
-  --deep: #222a47;
-  --deep-card: #2c365a;
-  --shadow: 0 1px 2px rgb(0 0 0 / .1), 0 16px 48px -16px rgb(0 0 0 / .45);
+  --line: var(--grid);
+  --grain-opacity: 0.025;
+  --card: var(--blueprint);
+  --deep: var(--ocean);
+  --deep-card: var(--deep-blue);
+  --shadow: 0 1px 2px rgb(0 8 30 / .2), 0 16px 48px -16px rgb(0 8 30 / .55);
   color-scheme: dark;
 }
 
@@ -89,7 +95,7 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-::selection { background: var(--ink); color: var(--bg); }
+::selection { background: var(--amber); color: var(--ocean); }
 
 a { color: inherit; text-decoration-line: underline; text-decoration-color: var(--line); text-underline-offset: .22em; text-decoration-thickness: 1px; transition: text-decoration-color .2s; }
 a:hover { text-decoration-color: currentColor; }
