@@ -1,47 +1,186 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CopyEmail from '../../components/CopyEmail.astro';
-import { ui, langPaths, type Lang } from '../../i18n';
+import { ui, href, langPaths, type Lang } from '../../i18n';
 import { profile, t } from '../../data/site';
+import { paths } from '../../data/icons';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const u = ui[lang].contact;
+const nav = ui[lang].nav;
+
+type T = Record<Lang, string>;
+const blurb: Record<string, T> = {
+  GitHub: { en: 'Code & experiments', th: 'โค้ดและงานทดลอง' },
+  LinkedIn: { en: 'Work & connections', th: 'งานและคอนเนกชัน' },
+  Medium: { en: 'Writing on local AI & Python', th: 'บทความ Local AI และ Python' },
+  X: { en: 'Short thoughts', th: 'ความคิดสั้นๆ' },
+  Instagram: { en: 'Photos & life off-screen', th: 'ภาพถ่ายและชีวิตนอกจอ' },
+  Facebook: { en: 'Say hi', th: 'ทักทายกันได้' },
+};
+const socials = profile.socials.filter((s) => paths[s.label]);
+const onSite = [
+  { key: 'projects', path: '/projects' },
+  { key: 'publications', path: '/publications' },
+  { key: 'blog', path: '/blog' },
+] as const;
 ---
 <Base lang={lang} title={u.title}>
-  <header class="page-head">
-    <span class="label">./{ui[lang].nav.contact}</span>
-    <h1 class="display reveal">{u.title}</h1>
-    <p class="lead">{u.lead}</p>
-  </header>
-
-  <div class="email reveal reveal-2">
-    <CopyEmail lang={lang} big />
-  </div>
-
-  <dl class="rows">
-    <div>
-      <dt class="label">{u.elsewhere}</dt>
-      <dd>
-        <ul class="links">
-          {profile.socials.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label} <span class="mono muted">↗</span></a></li>)}
-        </ul>
-      </dd>
+  <section class="bio" aria-labelledby="bio-name">
+    <div class="avatar reveal">
+      {profile.photo
+        ? <img src={profile.photo} alt={t(profile.name, lang)} width="240" height="240" />
+        : <span class="initial" aria-hidden="true">{t(profile.name, lang).slice(0, 1)}</span>}
     </div>
-    <div>
-      <dt class="label">{u.based}</dt>
-      <dd>{t(profile.location, lang)} <span class="mono muted">(UTC+07)</span></dd>
-    </div>
-  </dl>
+    <h1 id="bio-name" class="name reveal reveal-2">{t(profile.name, lang)}</h1>
+    <p class="mono handle reveal reveal-2"><span class="muted">@</span>{profile.handle}</p>
+    <p class="role reveal reveal-3">{t(profile.role, lang)}</p>
+    <p class="status mono reveal reveal-3">
+      <span class="pulse" aria-hidden="true"></span>
+      {t(profile.location, lang)} · <span data-bio-clock data-tz={profile.timezone}>--:--</span> BKK
+    </p>
+    <p class="open muted reveal reveal-3">{u.open}</p>
+  </section>
+
+  <ul class="stack" aria-label={u.links}>
+    <li>
+      <button class="item primary" type="button" data-copy-link={profile.email} data-copied={u.copied}>
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+        </span>
+        <span class="txt"><span class="ttl">{u.email}</span><span class="sub mono">{profile.email}</span></span>
+        <span class="end mono" data-hint>{u.copy}</span>
+      </button>
+    </li>
+
+    {socials.map((s) => (
+      <li>
+        <a class="item" href={s.url} target="_blank" rel="me noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d={paths[s.label]} /></svg></span>
+          <span class="txt"><span class="ttl">{s.label}</span><span class="sub">{t(blurb[s.label] ?? { en: '', th: '' }, lang)}</span></span>
+          <span class="end mono" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+
+    {profile.cv && (
+      <li>
+        <a class="item" href={profile.cv} target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          </span>
+          <span class="txt"><span class="ttl">{u.cv}</span><span class="sub mono">PDF</span></span>
+          <span class="end mono" aria-hidden="true">↓</span>
+        </a>
+      </li>
+    )}
+  </ul>
+
+  <nav class="more" aria-label={u.more}>
+    <span class="label">./{u.more}</span>
+    <ul class="mono">
+      {onSite.map((l) => <li><a href={href(lang, l.path)}>./{nav[l.key]}</a></li>)}
+    </ul>
+  </nav>
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
+    const hint = btn.querySelector<HTMLElement>('[data-hint]')!;
+    const original = hint.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyLink!);
+        hint.textContent = btn.dataset.copied!;
+        btn.classList.add('done');
+      } catch {
+        window.location.href = `mailto:${btn.dataset.copyLink}`;
+        return;
+      }
+      setTimeout(() => { hint.textContent = original; btn.classList.remove('done'); }, 1800);
+    });
+  });
+
+  const clock = document.querySelector<HTMLElement>('[data-bio-clock]');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: clock.dataset.tz, hour: '2-digit', minute: '2-digit', hour12: false });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 15000);
+  }
+</script>
+
 <style>
-  .email { margin: 8px 0 64px; }
-  .rows { margin: 0; border-top: 1px solid var(--line); }
-  .rows > div { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .rows dt { padding-top: 4px; }
-  .rows dd { margin: 0; }
-  .links { list-style: none; margin: 0; padding: 0; }
-  .links li + li { margin-top: 4px; }
-  @media (max-width: 560px) { .rows > div { grid-template-columns: 1fr; gap: 6px; } }
+  .bio, .stack, .more { max-width: 480px; margin-inline: auto; }
+
+  /* ---- profile block ---- */
+  .bio { text-align: center; padding: clamp(36px, 7vw, 64px) 0 28px; }
+  .avatar {
+    width: 112px; height: 112px; margin: 0 auto 18px; border-radius: 50%; overflow: hidden;
+    border: 1px solid var(--ink); padding: 4px; background: var(--bg);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
+  }
+  .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 18%; filter: saturate(.92); }
+  .initial { display: grid; place-items: center; width: 100%; height: 100%; font-size: 40px; font-weight: 700; }
+  .name { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 6vw, 34px); line-height: 1.15; letter-spacing: -.005em; }
+  html[lang='th'] .name { font-weight: 700; letter-spacing: 0; }
+  .handle { margin: 4px 0 0; color: var(--ink); }
+  .role { margin: 12px auto 0; max-width: 34ch; font-size: 15.5px; line-height: 1.5; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 3px 12px;
+    border: 1px dashed var(--line); border-radius: 999px; color: var(--muted); font-size: 12px;
+  }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: #3ecf8e; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse { animation: pulse 2.2s ease-out infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(62 207 142 / .55); } 80%, 100% { box-shadow: 0 0 0 7px rgb(62 207 142 / 0); } }
+  }
+  .open { margin: 14px auto 0; font-size: 14px; max-width: 36ch; }
+
+  /* ---- link stack ---- */
+  .stack { list-style: none; padding: 0; margin-top: 8px; margin-bottom: 0; display: grid; gap: 10px; }
+  .item {
+    display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 14px; width: 100%;
+    padding: 12px 16px 12px 12px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); text-decoration: none; text-align: left;
+    font: inherit; cursor: pointer; box-shadow: var(--shadow);
+    transition: transform .2s cubic-bezier(.2,.7,.2,1), border-color .2s, background-color .2s;
+  }
+  .item:hover, .item:focus-visible { transform: translateY(-2px); border-color: var(--ink); }
+  .item:active { transform: translateY(0); }
+  .ico {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .ico svg { width: 19px; height: 19px; }
+  .txt { display: grid; min-width: 0; line-height: 1.3; }
+  .ttl { font-weight: 600; font-size: 16px; }
+  .sub { font-family: var(--sans); font-size: 13.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sub.mono { font-family: var(--mono); font-size: 12px; }
+  .end { color: var(--muted); font-size: 12px; transition: transform .2s, color .2s; }
+  .item:hover .end { color: var(--ink); transform: translateX(2px); }
+
+  .primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .primary .ico { background: color-mix(in srgb, var(--bg) 16%, transparent); }
+  .primary .sub, .primary .end { color: color-mix(in srgb, var(--bg) 78%, transparent); }
+  .primary:hover .end { color: var(--bg); }
+  .primary:hover, .primary:focus-visible { border-color: var(--amber); }
+  .primary:focus-visible { outline-color: var(--amber); }
+  .primary:global(.done) .end { color: var(--amber); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stack li { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .stack li:nth-child(1) { animation-delay: .20s; }
+    .stack li:nth-child(2) { animation-delay: .25s; }
+    .stack li:nth-child(3) { animation-delay: .30s; }
+    .stack li:nth-child(4) { animation-delay: .35s; }
+    .stack li:nth-child(5) { animation-delay: .40s; }
+    .stack li:nth-child(n+6) { animation-delay: .45s; }
+  }
+
+  /* ---- on-site links ---- */
+  .more { margin-top: 32px; text-align: center; }
+  .more ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; justify-content: center; gap: 6px 22px; flex-wrap: wrap; }
+  .more a { color: var(--muted); text-decoration: none; }
+  .more a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 </style>
