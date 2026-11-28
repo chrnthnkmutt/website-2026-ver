@@ -70,14 +70,14 @@ const items = partners.map((p) => ({
   a { border-radius: 14px; transition: background-color .35s; }
   :global(:root[data-theme='dark']) a { margin: 0 10px; padding: 0 22px; }
   :global(:root[data-theme='dark']) img { filter: brightness(0) invert(1); opacity: .62; }
-  :global(:root[data-theme='dark']) a:hover, :global(:root[data-theme='dark']) a:focus-visible { background: #EEE8DF; }
+  :global(:root[data-theme='dark']) a:hover, :global(:root[data-theme='dark']) a:focus-visible { background: #F2F7FF; }
   :global(:root[data-theme='dark']) a:hover img, :global(:root[data-theme='dark']) a:focus-visible img { filter: none; opacity: 1; }
   :global(:root[data-theme='dark']) .name { color: color-mix(in srgb, #fff 62%, transparent); }
   :global(:root[data-theme='dark']) a:hover .name { color: var(--brand); }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme='light'])) a { margin: 0 10px; padding: 0 22px; }
     :global(:root:not([data-theme='light'])) img { filter: brightness(0) invert(1); opacity: .62; }
-    :global(:root:not([data-theme='light'])) a:hover, :global(:root:not([data-theme='light'])) a:focus-visible { background: #EEE8DF; }
+    :global(:root:not([data-theme='light'])) a:hover, :global(:root:not([data-theme='light'])) a:focus-visible { background: #F2F7FF; }
     :global(:root:not([data-theme='light'])) a:hover img, :global(:root:not([data-theme='light'])) a:focus-visible img { filter: none; opacity: 1; }
     :global(:root:not([data-theme='light'])) .name { color: color-mix(in srgb, #fff 62%, transparent); }
     :global(:root:not([data-theme='light'])) a:hover .name { color: var(--brand); }
