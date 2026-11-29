@@ -18,6 +18,11 @@ export const profile = {
     en: 'is a Computer Engineering student at KMUTT and a Gold Microsoft Learn Student Ambassador, researching small language models, cloud computing and data engineering.',
     th: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ มจธ. และ Gold Microsoft Learn Student Ambassador ผู้ทำวิจัยด้านโมเดลภาษาขนาดเล็ก คลาวด์คอมพิวติง และวิศวกรรมข้อมูล',
   } as T,
+  /** Short description for <meta> and social cards (keep the full "name + blurb" under ~155 characters). */
+  blurb: {
+    en: 'is a Computer Engineering student at KMUTT researching small language models, cloud computing and data engineering.',
+    th: 'นักศึกษาวิศวกรรมคอมพิวเตอร์ มจธ. ผู้ทำวิจัยด้านโมเดลภาษาขนาดเล็ก คลาวด์ และวิศวกรรมข้อมูล',
+  } as T,
   /** Homepage headline. Words wrapped in *asterisks* are set in the serif. `|` is a line break. */
   headline: { en: 'Thinks *big.*|Models *small.*', th: 'คิดการ*ใหญ่*|ด้วยโมเดล*เล็ก*' } as T,
   location: { en: 'Bangkok, Thailand', th: 'กรุงเทพฯ ประเทศไทย' } as T,
