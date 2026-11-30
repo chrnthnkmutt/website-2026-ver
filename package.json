@@ -1,12 +1,16 @@
 {
   "name": "personal-site",
   "version": "1.0.0",
-  "description": "Charunthon Limseelo — personal website",
+  "description": "Charunthon Limseelo \u2014 personal website",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run sync && astro build && npm --prefix studio run build",
     "preview": "astro preview",
-    "fetch-assets": "node scripts/fetch-assets.mjs"
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "sync": "node --env-file-if-exists=.env scripts/sync-content.mjs",
+    "seed": "node --env-file-if-exists=.env --import tsx scripts/seed-sanity.ts",
+    "studio": "npm --prefix studio run dev",
+    "build:site": "npm run sync && astro build"
   },
   "keywords": [],
   "author": "Charunthon Limseelo",
@@ -14,10 +18,15 @@
   "dependencies": {
     "@fontsource/google-sans": "^5.3.2",
     "@fontsource/google-sans-code": "^5.3.2",
-    "astro": "^7.3.8"
+    "astro": "^7.3.8",
+    "@sanity/client": "^7.28.0"
   },
   "type": "module",
   "engines": {
     "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "tsx": "^4.20.0"
   }
 }

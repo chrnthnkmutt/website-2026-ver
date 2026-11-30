@@ -29,3 +29,10 @@ pnpm-debug.log*
 .vscode/
 .idea/
 *.swp
+
+# generated from Sanity by `npm run sync`
+src/data/cms.json
+src/md-cms/
+studio/node_modules/
+studio/.sanity/
+seed.ndjson
