@@ -71,6 +71,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   <!-- Get the highlights -->
   <section id="highlights" class="sec">
     <div class="inner sec-head" data-reveal>
+      <span class="kicker">FIG. 01 / HIGHLIGHTS</span>
       <h2 class="sec-title">{h.highlightsTitle}</h2>
     </div>
     <Carousel count={5} label={h.highlightsTitle} prev={h.prev} next={h.next}>
@@ -138,6 +139,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   <section id="projects" class="sec">
     <div class="inner sec-head row" data-reveal>
       <div>
+        <span class="kicker">FIG. 02 / PROJECTS</span>
         <h2 class="sec-title">{h.projectsTitle}</h2>
         <p class="sec-lead">{h.projectsLead}</p>
       </div>
@@ -165,6 +167,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   <!-- Research: dark band with segmented tabs -->
   <section id="research" class="band">
     <div class="inner sec-head" data-reveal>
+      <span class="kicker">FIG. 03 / RESEARCH</span>
       <h2 class="sec-title">{h.researchTitle}</h2>
       <p class="sec-lead">{h.researchLead}</p>
     </div>
@@ -194,7 +197,10 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   <!-- Writing gallery -->
   <section id="writing" class="sec">
     <div class="inner sec-head row" data-reveal>
-      <h2 class="sec-title">{h.writingTitle}</h2>
+      <div>
+        <span class="kicker">FIG. 04 / WRITING</span>
+        <h2 class="sec-title">{h.writingTitle}</h2>
+      </div>
       <a class="more" href={href(lang, '/blog')}>{h.readBlog}</a>
     </div>
     <Carousel count={posts.length} label={h.writingTitle} prev={h.prev} next={h.next} variant="gallery">
@@ -219,6 +225,15 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   <!-- Closing CTA -->
 
   <section class="closing inner" data-reveal>
+    <svg class="dim-ring" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
+      <circle cx="200" cy="200" r="150" />
+      <circle cx="200" cy="200" r="76" stroke-dasharray="3 4" />
+      <path d="M30 200h340M200 30v340" stroke-dasharray="1 5" />
+      <path d="M50 372h300M50 366v12M350 366v12" />
+      <path d="M306 94l52-52h34" class="amb-line" stroke="var(--kicker)" />
+      <text class="amb" x="302" y="34" stroke="none">R1.50</text>
+      <text class="amb" x="168" y="388" stroke="none">Ø 8.00</text>
+    </svg>
     <h2 class="headline small">{h.closing[0]}<em class="ser">{h.closing[1]}</em>{h.closing[2]}</h2>
     <p class="hero-sub">{h.closingLead}</p>
     <div class="ctas">

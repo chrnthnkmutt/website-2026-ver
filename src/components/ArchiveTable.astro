@@ -40,7 +40,7 @@ const years = (r: Row) => (!r.from ? end(r.to) : r.from === r.to ? r.from : `${r
   .lg { width: 1%; padding-right: 8px; }
   .tile {
     display: grid; place-items: center; width: 112px; height: 60px; padding: 8px 12px;
-    border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+    border: 1px solid var(--line); border-radius: var(--r); background: var(--card);
     text-decoration: none; color: var(--ink);
   }
   .tile img {
