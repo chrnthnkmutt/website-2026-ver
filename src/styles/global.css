@@ -1,69 +1,81 @@
 /* ---------- Fonts ---------- */
 
 /* ---------- Tokens ---------- */
-/* Blueprint palette (from the slides deck). Light = chalk paper + navy ink,
-   dark = the blueprint itself. Amber is a highlighter, never body text. */
+/* Blueprint brand guide (slides deck).
+   Light = paper (#f7faff) + ink (#0a2a57) on pale-blue grid. Dark = the blueprint itself (#1a4d96).
+   Amber is a label colour: #b36b00 on light, #ffc857 on dark. Never body text. */
 :root {
-  /* Palette */
-  --cream: #f2f7ff;        /* chalk */
-  --beige: #b8d6fa;        /* line blue */
-  --ocean: #0a2a57;        /* navy ink */
+  /* Palette (named as in the deck) */
+  --cream: #f2f7ff;        /* chalk: text on blueprint */
+  --beige: #b8d6fa;        /* line blue (on dark) */
+  --ocean: #0a2a57;        /* ink */
   --blueprint: #1a4d96;
   --deep-blue: #0f3b7a;
   --grid: #3566ae;
   --amber: #ffc857;
 
-  --bg: var(--cream);
-  --surface: #e3eefc;
+  --bg: #f7faff;           /* paper */
+  --surface: #e3eefc;      /* pale blue: panels, code, hover */
   --ink: var(--ocean);
-  --muted: color-mix(in srgb, var(--ocean) 68%, var(--cream));
-  --line: var(--beige);
+  --muted: #3566ae;        /* line blue: muted text */
+  --line: #9dbde8;         /* quiet rules */
+  --frame: #3566ae;        /* sheet frame, strong rules */
+  --kicker: #b36b00;       /* amber label ink (AA on paper) */
   --accent: var(--amber);
-  --grain-opacity: 0.03;
+  --grid-minor: rgb(53 102 174 / .075);
+  --grid-major: rgb(53 102 174 / .15);
 
-  /* Homepage (Apple-style) surfaces */
-  --card: #ffffff;
-  --deep: var(--deep-blue);   /* dark band */
+  /* Homepage surfaces */
+  --card: var(--surface);
+  --deep: var(--ocean);    /* terminal + research band */
   --deep-ink: var(--cream);
   --deep-muted: var(--beige);
-  --deep-card: var(--blueprint);
-  --shadow: 0 1px 2px rgb(10 42 87 / .05), 0 12px 40px -12px rgb(10 42 87 / .22);
+  --deep-card: var(--deep-blue);
+  --shadow: 0 1px 0 rgb(10 42 87 / .04), 0 14px 36px -18px rgb(10 42 87 / .35);
 
   --sans: 'Google Sans', system-ui, sans-serif;
   --serif: 'Google Sans', system-ui, sans-serif; /* one family: display type is Google Sans too */
   --mono: 'Google Sans Code', 'Google Sans', ui-monospace, monospace;
 
+  --r: 2px;                /* the deck is square-cornered */
   --wrap: 880px;
   --gutter: clamp(16px, 5vw, 40px);
+  --inset: clamp(6px, 1.2vw, 12px); /* sheet frame inset */
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: var(--deep-blue);
-    --surface: #144488;
+    --bg: var(--blueprint);
+    --surface: var(--deep-blue);
     --ink: var(--cream);
     --muted: var(--beige);
-    --line: var(--grid);
-    --grain-opacity: 0.025;
-    --card: var(--blueprint);
+    --line: #5784c3;
+    --frame: rgb(184 214 250 / .7);
+    --kicker: var(--amber);
+    --grid-minor: rgb(184 214 250 / .075);
+    --grid-major: rgb(184 214 250 / .15);
+    --card: var(--deep-blue);
     --deep: var(--ocean);
     --deep-card: var(--deep-blue);
-    --shadow: 0 1px 2px rgb(0 8 30 / .2), 0 16px 48px -16px rgb(0 8 30 / .55);
+    --shadow: 0 1px 0 rgb(0 8 30 / .2), 0 16px 40px -18px rgb(0 8 30 / .6);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: var(--deep-blue);
-  --surface: #144488;
+  --bg: var(--blueprint);
+  --surface: var(--deep-blue);
   --ink: var(--cream);
   --muted: var(--beige);
-  --line: var(--grid);
-  --grain-opacity: 0.025;
-  --card: var(--blueprint);
+  --line: #5784c3;
+  --frame: rgb(184 214 250 / .7);
+  --kicker: var(--amber);
+  --grid-minor: rgb(184 214 250 / .075);
+  --grid-major: rgb(184 214 250 / .15);
+  --card: var(--deep-blue);
   --deep: var(--ocean);
   --deep-card: var(--deep-blue);
-  --shadow: 0 1px 2px rgb(0 8 30 / .2), 0 16px 48px -16px rgb(0 8 30 / .55);
+  --shadow: 0 1px 0 rgb(0 8 30 / .2), 0 16px 40px -18px rgb(0 8 30 / .6);
   color-scheme: dark;
 }
 
@@ -74,7 +86,15 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  /* graph paper: 24px minor grid, 120px major grid */
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
@@ -85,17 +105,24 @@ body {
 }
 html[lang='th'] body { line-height: 1.8; }
 
-/* Paper grain */
+/* Sheet frame: a 1px border inset from the viewport with tick marks every 120px, like the slides */
 body::before {
   content: '';
-  position: fixed; inset: 0;
+  position: fixed; inset: var(--inset);
   pointer-events: none;
   z-index: 100;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  border: 1px solid var(--frame);
+  background:
+    repeating-linear-gradient(90deg, var(--frame) 0 1px, transparent 1px 120px) 0 0 / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, var(--frame) 0 1px, transparent 1px 120px) 0 100% / 100% 8px no-repeat,
+    repeating-linear-gradient(0deg, var(--frame) 0 1px, transparent 1px 120px) 0 0 / 8px 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--frame) 0 1px, transparent 1px 120px) 100% 0 / 8px 100% no-repeat;
+  opacity: .55;
 }
+@media (max-width: 560px) { body::before { opacity: .35; } }
 
 ::selection { background: var(--amber); color: var(--ocean); }
+/* sheet counter for FIG. labels */
 
 a { color: inherit; text-decoration-line: underline; text-decoration-color: var(--line); text-underline-offset: .22em; text-decoration-thickness: 1px; transition: text-decoration-color .2s; }
 a:hover { text-decoration-color: currentColor; }
@@ -108,7 +135,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
 /* ---------- Type helpers ---------- */
 .mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em; line-height: 1.6; }
-.label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--kicker); }
+.kicker { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--kicker); margin: 0 0 14px; }
+/* every page head carries its sheet number: FIG. 03 / ./projects */
+.page-head .label::before { content: 'FIG. ' var(--fig, '00') ' / '; }
 .muted { color: var(--muted); }
 
 .display {
@@ -128,7 +158,7 @@ html[lang='th'] .display,
 html[lang='th'] .h-serif { font-family: var(--sans); font-style: normal; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
 html[lang='th'] .display { font-size: clamp(30px, 5vw, 46px); font-weight: 400; }
 html[lang='th'] .h-serif { font-size: clamp(26px, 3.6vw, 34px); }
-html[lang='th'] .label { text-transform: none; letter-spacing: .02em; font-size: 12.5px; }
+html[lang='th'] .label, html[lang='th'] .kicker { letter-spacing: .02em; }
 
 /* ---------- Page scaffolding ---------- */
 .page-head { padding: clamp(48px, 9vw, 96px) 0 clamp(32px, 5vw, 48px); }
@@ -141,8 +171,8 @@ html[lang='th'] .label { text-transform: none; letter-spacing: .02em; font-size:
 
 /* ---------- Archive table ---------- */
 .archive { width: 100%; border-collapse: collapse; }
-.archive:not(:has(thead)) { border-top: 1px solid var(--ink); }
-.archive th { text-align: left; font-weight: 400; padding: 0 12px 10px 0; border-bottom: 1px solid var(--ink); }
+.archive:not(:has(thead)) { border-top: 1px solid var(--frame); }
+.archive th { text-align: left; font-weight: 400; padding: 0 12px 10px 0; border-bottom: 1px solid var(--frame); }
 .archive td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .archive td:last-child, .archive th:last-child { padding-right: 0; }
 .archive .yr { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; color: var(--muted); width: 1%; padding-top: 17px; }
@@ -170,7 +200,7 @@ html[lang='th'] .label { text-transform: none; letter-spacing: .02em; font-size:
 
 /* ---------- Tags ---------- */
 .tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
-.tags li { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--muted); }
+.tags li { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-radius: var(--r); padding: 1px 9px; color: var(--muted); }
 
 /* ---------- Prose (Markdown) ---------- */
 .prose { max-width: none; }
@@ -182,8 +212,8 @@ html[lang='th'] .prose h2 { font-family: var(--sans); font-style: normal; font-w
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: .35em; }
 .prose ul li::marker { content: '— '; color: var(--muted); }
-.prose code { font-family: var(--mono); font-size: .82em; background: var(--surface); padding: .12em .38em; border-radius: 4px; }
-.prose pre { font-family: var(--mono); font-size: 13px; background: var(--surface) !important; color: var(--ink) !important; padding: 16px 18px; border-radius: 6px; overflow-x: auto; border: 1px solid var(--line); }
+.prose code { font-family: var(--mono); font-size: .82em; background: var(--surface); padding: .12em .38em; border-radius: var(--r); }
+.prose pre { font-family: var(--mono); font-size: 13px; background: var(--surface) !important; color: var(--ink) !important; padding: 16px 18px; border-radius: var(--r); overflow-x: auto; border: 1px solid var(--line); }
 .prose pre code { background: none; padding: 0; font-size: inherit; }
 .prose pre span { color: inherit !important; }
 .prose blockquote { margin-left: 0; padding-left: 18px; border-left: 2px solid var(--ink); font-family: var(--serif); font-style: normal; font-weight: 500; font-size: 27px; line-height: 1.3; }

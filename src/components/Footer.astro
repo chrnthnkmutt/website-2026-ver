@@ -23,12 +23,13 @@ const t = ui[lang].footer;
 
     <p class="built muted">{t.built}</p>
 
+    <!-- Title block, as at the foot of every slide -->
     <dl class="meta mono">
-      <div><dt>©</dt><dd>{build.date.getFullYear()} {tr(profile.name, lang)}</dd></div>
-      <div><dt>{t.updated}</dt><dd>{formatDate(build.date, 'en')}</dd></div>
-      <div><dt>{t.commit}</dt><dd><a href={`${profile.source}/commit/${build.commit}`}>{build.commit}</a></dd></div>
-      <div><dt>{t.source}</dt><dd><a href={profile.source}>github ↗</a></dd></div>
-      <div><dt>{t.local}</dt><dd><span data-clock data-tz={profile.timezone}>--:--:--</span> BKK</dd></div>
+      <div class="cell wide"><dt>©</dt><dd>{build.date.getFullYear()} {tr(profile.name, lang)}</dd></div>
+      <div class="cell"><dt>{t.commit}</dt><dd><a href={`${profile.source}/commit/${build.commit}`}>{build.commit}</a></dd></div>
+      <div class="cell"><dt>{t.updated}</dt><dd>{formatDate(build.date, 'en')}</dd></div>
+      <div class="cell"><dt>{t.source}</dt><dd><a href={profile.source}>github ↗</a></dd></div>
+      <div class="cell"><dt>{t.local}</dt><dd><span data-clock data-tz={profile.timezone}>--:--:--</span> BKK</dd></div>
     </dl>
   </div>
 </footer>
@@ -44,17 +45,28 @@ const t = ui[lang].footer;
 </script>
 
 <style>
-  .site-footer { margin-top: 96px; padding: 0 0 36px; }
-  .site-footer .wrap > .top { border-top: 1px solid var(--ink); padding-top: 32px; box-shadow: 0 -4px 0 -3px var(--line); }
+  .site-footer { margin-top: 96px; padding: 0 0 calc(36px + var(--inset)); }
+  .site-footer .wrap > .top { border-top: 1px solid var(--frame); padding-top: 32px; box-shadow: 0 -4px 0 -3px var(--line); }
   .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
   .top .label { margin: 0 0 8px; }
   .socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
   .socials a { text-decoration: none; color: var(--muted); }
   .socials a:hover { color: var(--ink); }
   .built { margin: 40px 0 14px; font-size: 14px; max-width: 520px; }
-  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; color: var(--muted); padding-top: 14px; border-top: 1px dashed var(--line); }
-  .meta div { display: flex; gap: 8px; }
-  .meta dt { opacity: .7; }
-  .meta dd { margin: 0; color: var(--ink); }
+  .meta {
+    margin: 0; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--frame); background: color-mix(in srgb, var(--bg) 88%, transparent);
+  }
+  .cell { padding: 10px 14px 11px; border-left: 1px solid var(--frame); min-width: 0; }
+  .cell:first-child { border-left: 0; }
+  .meta dt { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--kicker); margin-bottom: 2px; }
+  .meta dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
   .meta a { text-decoration-color: var(--line); }
+  @media (max-width: 720px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .cell { border-left: 0; border-top: 1px solid var(--frame); }
+    .cell:nth-child(even) { border-left: 1px solid var(--frame); }
+    .cell.wide { grid-column: 1 / -1; border-top: 0; }
+    .cell:nth-child(2), .cell:nth-child(3) { border-top: 1px solid var(--frame); }
+  }
 </style>

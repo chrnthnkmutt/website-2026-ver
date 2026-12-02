@@ -28,6 +28,10 @@ const desc = clamp(description ?? `${name} ${t(profile.blurb, lang)}`, 155);
 const ogImage = new URL('/og-image.png', Astro.site).href;
 const ogAlt = `${name} — ${shortRole}, blueprint-style portfolio card`;
 const path = Astro.url.pathname;
+const bare = path.replace(/^\/th(?=\/|$)/, '').replace(/\/$/, '') || '/';
+const sheets = ['/about', '/experience', '/projects', '/publications', '/blog', '/contact'];
+const sheet = sheets.findIndex((p) => bare === p || bare.startsWith(p + '/')) + 1;
+const fig = String(sheet).padStart(2, '0');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -49,8 +53,8 @@ const path = Astro.url.pathname;
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#f2f7ff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f3b7a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a4d96" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
@@ -66,7 +70,7 @@ const path = Astro.url.pathname;
       } catch {}
     </script>
   </head>
-  <body>
+  <body style={`--fig:'${fig}'`}>
     <a class="skip mono" href="#main">skip to content</a>
     <Header lang={lang} />
     <main id="main" class:list={{ wrap: !full }}>
