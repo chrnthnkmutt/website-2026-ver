@@ -22,8 +22,8 @@
   --frame: #3566ae;        /* sheet frame, strong rules */
   --kicker: #b36b00;       /* amber label ink (AA on paper) */
   --accent: var(--amber);
-  --grid-minor: rgb(53 102 174 / .075);
-  --grid-major: rgb(53 102 174 / .15);
+  --grid-minor: rgb(53 102 174 / .035);
+  --grid-major: rgb(53 102 174 / .07);
 
   /* Homepage surfaces */
   --card: var(--surface);
@@ -53,8 +53,8 @@
     --line: #5784c3;
     --frame: rgb(184 214 250 / .7);
     --kicker: var(--amber);
-    --grid-minor: rgb(184 214 250 / .075);
-    --grid-major: rgb(184 214 250 / .15);
+    --grid-minor: rgb(184 214 250 / .035);
+    --grid-major: rgb(184 214 250 / .07);
     --card: var(--deep-blue);
     --deep: var(--ocean);
     --deep-card: var(--deep-blue);
@@ -70,8 +70,8 @@
   --line: #5784c3;
   --frame: rgb(184 214 250 / .7);
   --kicker: var(--amber);
-  --grid-minor: rgb(184 214 250 / .075);
-  --grid-major: rgb(184 214 250 / .15);
+  --grid-minor: rgb(184 214 250 / .035);
+  --grid-major: rgb(184 214 250 / .07);
   --card: var(--deep-blue);
   --deep: var(--ocean);
   --deep-card: var(--deep-blue);
