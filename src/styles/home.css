@@ -54,7 +54,7 @@ html[lang='th'] .sec-title { letter-spacing: -0.01em; line-height: 1.3; }
 .more:hover::after { transform: translateX(3px); }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: clamp(48px, 9vw, 112px); }
+.hero { padding-top: 0; }
 .hero-copy { text-align: center; }
 .hero-name { margin: 0; font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--kicker); }
 .hero-name::before { content: 'FIG. 00 / '; }
@@ -340,3 +340,47 @@ html.js .big .w { opacity: clamp(.2, calc((var(--p) * 1.12 - var(--i)) * 14 + .2
   color: var(--frame); opacity: .5; pointer-events: none;
 }
 .dim-ring .amb { color: var(--kicker); fill: currentColor; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+
+/* ---------- Hero photo band ---------- */
+.hero-band {
+  --band: #050918;
+  position: relative; color: #fff;
+  margin: clamp(20px, 3vw, 32px) 0 clamp(36px, 5vw, 64px);
+  padding: clamp(52px, 8vw, 104px) 0 clamp(52px, 7vw, 88px);
+  /* Photo sits right of the text; the left fades to the band colour so the type stays readable. */
+  background:
+    linear-gradient(90deg, rgb(5 9 24 / .92) 0%, rgb(5 9 24 / .6) 34%, rgb(5 9 24 / 0) 58%),
+    url('/images/hero.webp') 0 22% / 135% auto no-repeat,
+    var(--band);
+  border-block: 1px solid var(--frame);
+}
+.hero-band .hero-copy { text-align: left; }
+.hero-band .hero-copy > * { max-width: 52%; }
+.hero-band .hero-name { color: rgb(255 255 255 / .72); }
+.hero-band .headline { color: #fff; font-size: clamp(40px, 5.4vw, 78px); }
+html[lang='th'] .hero-band .headline { font-size: clamp(36px, 5vw, 70px); }
+.hero-band .headline .ser { color: #b4cdf5; }
+.hero-band .hero-sub { margin: 20px 0 0; color: rgb(255 255 255 / .88); }
+.hero-band .ctas { justify-content: flex-start; margin: 32px 0 26px; }
+.hero-band .pill { background: #fff; color: #06112b; border-color: #fff; }
+.hero-band .pill:hover { background: rgb(255 255 255 / .88); }
+.hero-band .more { color: #fff; }
+.hero-band .hero-social { justify-content: flex-start; margin-bottom: 0; }
+.hero-band .social a { color: #fff; }
+.hero-band .social a:hover, .hero-band .social a:focus-visible { color: #fff; background: rgb(255 255 255 / .16); }
+
+@media (max-width: 720px) {
+  /* Phones: text on top, photo underneath, blended into the band colour. */
+  .hero-band {
+    padding-bottom: 330px;
+    background:
+      linear-gradient(180deg, var(--band) calc(100% - 410px), rgb(5 9 24 / 0) calc(100% - 300px)),
+      url('/images/hero.webp') 55% 100% / auto 360px no-repeat,
+      var(--band);
+  }
+  .hero-band .hero-copy { text-align: center; }
+  .hero-band .hero-copy > * { max-width: none; }
+  .hero-band .headline, html[lang='th'] .hero-band .headline { font-size: clamp(38px, 11vw, 60px); }
+  .hero-band .hero-sub { margin-inline: auto; }
+  .hero-band .ctas, .hero-band .hero-social { justify-content: center; }
+}

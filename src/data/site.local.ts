@@ -1,6 +1,6 @@
 /**
- * Local (fallback) content. When Sanity is connected, `site.ts` overlays whatever is published there on top of this.
- * Everything personal lives here. Content was moved over from boatchrnthn.vercel.app.
+ * Site content. Everything personal lives here (profile, about, work, education, publications and talks);
+ * blog posts and projects are Markdown files in src/md/. Edit, commit, push: Vercel redeploys.
  * Text that differs by language is written as { en, th }.
  */
 import type { Lang } from '../i18n';
@@ -134,6 +134,13 @@ export type Row = { from: string; to: string; title: T; org: T; place: T; note?:
 
 export const work: Row[] = [
   {
+    from: '2026', to: 'now',
+    title: { en: 'Research Engineer', th: 'วิศวกรวิจัย' },
+    org: { en: 'KBTG', th: 'กษิกร บิสเนท เทคโนโลยี กรุ๊ป' },
+    place: { en: 'Bangkok', th: 'กรุงเทพ' },
+    logo: 'kbtg.png',
+  },
+  {
     from: '2026', to: '2026',
     title: { en: 'Course Instructor', th: 'ผู้สอนรายวิชา' },
     org: { en: 'Thammasat Business School', th: 'คณะพาณิชยศาสตร์และการบัญชี มหาวิทยาลัยธรรมศาสตร์' },
@@ -213,6 +220,21 @@ const ME = '*Charunthon Limseelo*';
 
 /** Papers and talks, newest first. Put your own name in *asterisks* to bold it. */
 export const publications: Publication[] = [
+  {
+    year: '2026', date: '2026-06-01', type: 'talk', kind: 'meetup',
+    title: 'Local models, developer control, and the future of AI runtimes',
+    authors: ME, venue: 'Microsoft Build //localhost:bangkok · SCBX NEXT TECH, Bangkok',
+  },
+  {
+    year: '2026', date: '2026-05-01', type: 'talk', kind: 'webinar',
+    title: 'Build Your First Copilot-Powered App with GitHub Copilot SDK',
+    authors: ME, venue: 'AgentCamp Bangkok · Pre-recorded session',
+  },
+  {
+    year: '2026', date: '2026-02-01', type: 'talk', kind: 'workshop',
+    title: 'Low-to-No-Code Open Source Agentic Solution for Dev & Biz with Langflow',
+    authors: ME, venue: 'AgentCon Bangkok · Bangkok',
+  },
   {
     year: '2025', date: '2025-10-18', type: 'talk', kind: 'conference',
     title: 'Langflow Quick Looking: It’s No-Code for Business, but why it’s so ‘good’ to Pythonistas',

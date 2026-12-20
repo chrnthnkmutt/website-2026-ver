@@ -21,6 +21,34 @@ export const kindLabel: Record<NonNullable<Publication['kind']>, Record<Lang, st
 // Authors are written with *Your Name* to highlight yourself.
 const authors = (s: string) => s.replace(/\*(.+?)\*/g, '<b>$1</b>');
 const month = (d?: string) => (d ? d.slice(0, 7).replace('-', '.') : '');
+
+// Filters for the talks list: only offer values that exist, with counts.
+const f = u.filter;
+const count = (key: 'kind' | 'year') => {
+  const m = new Map<string, number>();
+  for (const p of talks) { const v = p[key]; if (v) m.set(v, (m.get(v) ?? 0) + 1); }
+  return [...m.entries()];
+};
+const kinds = count('kind').sort((a, b) => b[1] - a[1]);
+const years = count('year').sort((a, b) => Number(b[0]) - Number(a[0]));
+
+// Timeline: one column per calendar month from the first to the last dated talk (empty months included).
+const dated = talks.filter((p) => p.date);
+const ym = (d: string) => d.slice(0, 7);
+type Month = { key: string; items: typeof talks };
+const yearGroups: { year: string; months: Month[] }[] = [];
+if (dated.length) {
+  const keys = dated.map((p) => ym(p.date!)).sort();
+  let [y, m] = keys[0].split('-').map(Number);
+  const [ly, lm] = keys[keys.length - 1].split('-').map(Number);
+  while (y < ly || (y === ly && m <= lm)) {
+    const key = `${y}-${String(m).padStart(2, '0')}`;
+    if (!yearGroups.length || yearGroups[yearGroups.length - 1].year !== String(y)) yearGroups.push({ year: String(y), months: [] });
+    yearGroups[yearGroups.length - 1].months.push({ key, items: dated.filter((p) => ym(p.date!) === key) });
+    if (++m > 12) { m = 1; y++; }
+  }
+}
+const rows = Math.max(1, ...yearGroups.flatMap((g) => g.months.map((mo) => mo.items.length)));
 ---
 <Base lang={lang} title={u.title}>
   <header class="page-head">
@@ -52,10 +80,55 @@ const month = (d?: string) => (d ? d.slice(0, 7).replace('-', '.') : '');
 
   <section class="section">
     <h2 class="label head">§02 — {u.talks}</h2>
-    <table class="archive pubs">
+
+    {yearGroups.length > 0 && (
+      <div class="timeline" style={`--rows:${rows}`} data-timeline>
+        <div class="tl-head mono muted"><span>{f.timeline}</span><span>{f.hint}</span></div>
+        <div class="tl-plot">
+          {yearGroups.map((g) => (
+            <div class="tl-year" style={`flex:${g.months.length}`}>
+              <div class="tl-cols">
+                {g.months.map((mo) => {
+                  const n = mo.items.length;
+                  const label = `${mo.key.replace('-', '.')}${n ? ` · ${n} ${n === 1 ? f.talk : f.talksN}` : ''}`;
+                  return (
+                    <button type="button" class="tl-col" data-month={mo.key} aria-pressed="false" aria-label={label} title={label} disabled={!n}>
+                      {mo.items.map((p) => <i class="sq" data-kind={p.kind ?? ''} data-year={p.year}></i>)}
+                    </button>
+                  );
+                })}
+              </div>
+              <span class="tl-label mono muted">{g.year}</span>
+            </div>
+          ))}
+        </div>
+        <ul class="legend mono muted">
+          {kinds.map(([k]) => <li><i class="sq" data-kind={k}></i>{kindLabel[k as keyof typeof kindLabel][lang]}</li>)}
+        </ul>
+      </div>
+    )}
+
+    <div class="filters mono" data-filters>
+      <div class="group" role="group" aria-label={f.type} data-group="kind">
+        <span class="muted gl">{f.type}</span>
+        <button type="button" class="chip" data-value="" aria-pressed="true">{f.all} <i>{talks.length}</i></button>
+        {kinds.map(([k, n]) => <button type="button" class="chip" data-value={k} aria-pressed="false">{kindLabel[k as keyof typeof kindLabel][lang]} <i>{n}</i></button>)}
+      </div>
+      <div class="group" role="group" aria-label={f.year} data-group="year">
+        <span class="muted gl">{f.year}</span>
+        <button type="button" class="chip" data-value="" aria-pressed="true">{f.all}</button>
+        {years.map(([y, n]) => <button type="button" class="chip" data-value={y} aria-pressed="false">{y} <i>{n}</i></button>)}
+      </div>
+      <p class="status muted" aria-live="polite">
+        {f.showing} <span data-shown>{talks.length}</span> {f.of} {talks.length}<span data-month-label></span>
+        <button type="button" class="reset" data-reset hidden>[ {f.reset} ]</button>
+      </p>
+    </div>
+
+    <table class="archive pubs" data-talks>
       <tbody>
         {talks.map((p) => (
-          <tr>
+          <tr data-kind={p.kind ?? ''} data-year={p.year} data-month={p.date ? ym(p.date) : ''}>
             <td class="yr">{month(p.date) || p.year}</td>
             <td>
               <span class="ttl" lang="en">{p.title}</span>
@@ -67,16 +140,114 @@ const month = (d?: string) => (d ? d.slice(0, 7).replace('-', '.') : '');
         ))}
       </tbody>
     </table>
+    <p class="empty muted mono" data-empty hidden>{f.none}</p>
   </section>
 </Base>
 
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filters]');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-talks] tr')];
+  if (root && rows.length) {
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')];
+    const state: Record<string, string> = {};
+    const shown = root.querySelector('[data-shown]')!;
+    const reset = root.querySelector<HTMLElement>('[data-reset]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const monthLabel = root.querySelector<HTMLElement>('[data-month-label]');
+    const cols = [...document.querySelectorAll<HTMLElement>('.tl-col')];
+    const squares = [...document.querySelectorAll<HTMLElement>('.tl-col .sq')];
+    state.month = '';
+
+    const apply = () => {
+      let n = 0;
+      for (const r of rows) {
+        const ok = groups.every((g) => { const k = g.dataset.group!; return !state[k] || r.dataset[k] === state[k]; })
+          && (!state.month || r.dataset.month === state.month);
+        r.hidden = !ok; if (ok) n++;
+      }
+      shown.textContent = String(n);
+      empty.hidden = n > 0;
+      reset.hidden = !Object.values(state).some(Boolean);
+      if (monthLabel) monthLabel.textContent = state.month ? ` · ${state.month.replace('-', '.')}` : '';
+      for (const c of cols) c.setAttribute('aria-pressed', String(c.dataset.month === state.month));
+      for (const q of squares) q.toggleAttribute('data-dim', Boolean((state.kind && q.dataset.kind !== state.kind) || (state.year && q.dataset.year !== state.year)));
+      for (const g of groups) for (const b of g.querySelectorAll<HTMLElement>('.chip')) b.setAttribute('aria-pressed', String((b.dataset.value ?? '') === (state[g.dataset.group!] ?? '')));
+      const q = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
+      history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+    };
+
+    const init = new URLSearchParams(location.search);
+    for (const g of groups) {
+      const k = g.dataset.group!;
+      const v = init.get(k) ?? '';
+      state[k] = g.querySelector(`[data-value="${CSS.escape(v)}"]`) ? v : '';
+    }
+    const m0 = init.get('month') ?? '';
+    if (cols.some((c) => c.dataset.month === m0)) state.month = m0;
+    document.querySelector('[data-timeline]')?.addEventListener('click', (e) => {
+      const c = (e.target as HTMLElement).closest<HTMLElement>('.tl-col');
+      if (c && !(c as HTMLButtonElement).disabled) { state.month = state.month === c.dataset.month ? '' : c.dataset.month!; apply(); }
+    });
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('.chip');
+      const g = b?.closest<HTMLElement>('[data-group]');
+      if (b && g) { state[g.dataset.group!] = b.dataset.value ?? ''; apply(); }
+    });
+    reset.addEventListener('click', () => { for (const k in state) state[k] = ''; apply(); });
+    apply();
+  }
+</script>
+
 <style>
   .counts { margin-top: 14px; }
+  .timeline { margin: 0 0 26px; --sq: clamp(9px, 1.7vw, 18px); --gap: 3px; }
+  .tl-head { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .tl-plot { display: flex; border-bottom: 1px solid var(--ink); }
+  .tl-year { display: flex; flex-direction: column; min-width: 0; border-left: 1px dashed var(--line); }
+  .tl-year:first-child { border-left: 0; }
+  .tl-cols { display: flex; flex: 1; }
+  .tl-col {
+    flex: 1; min-width: 0; padding: 0 0 4px; border: 0; background: transparent; cursor: pointer;
+    display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; gap: var(--gap);
+    min-height: calc(var(--rows) * var(--sq) + (var(--rows) - 1) * var(--gap) + 12px);
+    border-radius: 2px; transition: background-color .2s;
+  }
+  .tl-col:disabled { cursor: default; }
+  .tl-col:not(:disabled):hover { background: color-mix(in srgb, var(--line) 35%, transparent); }
+  .tl-col[aria-pressed='true'] { background: color-mix(in srgb, var(--line) 55%, transparent); box-shadow: inset 0 -2px 0 var(--ink); }
+  .tl-col:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .tl-label { font-size: 11px; padding: 5px 0 6px 6px; border-top: 1px solid var(--line); border-top: 0; }
+  .sq { display: block; width: var(--sq); height: var(--sq); border-radius: 2px; border: 1.5px solid transparent; box-sizing: border-box; transition: opacity .2s; }
+  .sq[data-kind='conference'] { background: var(--ink); border-color: var(--ink); }
+  .sq[data-kind='meetup'] { background: var(--accent); border-color: var(--accent); }
+  .sq[data-kind='workshop'] { background: var(--muted); border-color: var(--muted); }
+  .sq[data-kind='webinar'] { background: transparent; border-color: var(--ink); }
+  .sq[data-dim] { opacity: .18; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: 10px 0 0; font-size: 12px; }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .sq { --sq: 10px; }
+  .filters { display: grid; gap: 10px; margin: 0 0 18px; font-size: 12.5px; }
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .gl { width: 44px; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
+  .chip {
+    font: inherit; letter-spacing: .03em; padding: 5px 11px; cursor: pointer; color: var(--muted);
+    background: transparent; border: 1px solid var(--line); border-radius: 999px;
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .chip i { font-style: normal; opacity: .6; margin-left: 2px; }
+  .chip:hover { color: var(--ink); border-color: var(--ink); }
+  .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip:focus-visible, .reset:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .status { margin: 2px 0 0; }
+  .reset { font: inherit; color: var(--ink); background: none; border: 0; padding: 0 0 0 8px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .reset[hidden], tr[hidden], .empty[hidden] { display: none; }
+  .empty { padding: 18px 0; }
+  @media (max-width: 560px) { .gl { width: 100%; } }
   .head { margin: 0 0 16px; }
   .ttl { display: block; font-weight: 700; font-size: 17.5px; line-height: 1.4; }
   .by { display: block; font-size: 15px; margin-top: 4px; color: var(--muted); }
   .by :global(b) { color: var(--ink); font-weight: 700; }
-  .venue { display: block; font-family: var(--serif); font-weight: 500; font-size: 19px; margin-top: 2px; }
+  .venue { display: block; font-family: var(--serif); font-weight: 500; font-size: 15px; line-height: 1.45; margin-top: 3px; color: var(--muted); }
   .links { display: flex; gap: 10px; margin-top: 8px; }
   .links a { text-decoration: none; color: var(--muted); }
   .links a:hover { color: var(--ink); }

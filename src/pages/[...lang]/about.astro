@@ -16,7 +16,7 @@ const u = ui[lang].about;
   <div class="grid">
     <figure class="portrait">
       {profile.photo
-        ? <img class="photo" src={profile.photo} alt={t(profile.name, lang)} width="900" height="1600" />
+        ? <img class="photo" src={profile.photo} alt={t(profile.name, lang)} width="800" height="1000" />
         : <div class="plate" data-mark={t(profile.name, lang).slice(0, 1)}></div>}
       <figcaption class="plate-cap mono muted"><span>Fig. 01</span><span>{t(profile.location, lang)}</span></figcaption>
     </figure>
@@ -52,9 +52,9 @@ const u = ui[lang].about;
 
 <style>
   .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 64px); align-items: start; }
-  .portrait { margin: 0; position: sticky; top: 24px; aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+  .portrait { margin: 0; position: sticky; top: 24px; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
   .portrait .plate, .photo { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .photo { display: block; object-fit: cover; object-position: center 20%; filter: sepia(.12) saturate(.9); }
+  .photo { display: block; object-fit: cover; object-position: center 15%; filter: sepia(.12) saturate(.9); }
   .plate-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(6px); border-top: 1px solid var(--line); font-size: 12px; }
   .tk-lead { margin: -4px 0 12px; font-size: 15px; }
   .toolkit { margin: 0; border-top: 1px solid var(--line); }
@@ -74,6 +74,6 @@ const u = ui[lang].about;
   .off .mono { padding-top: 3px; }
   @media (max-width: 720px) {
     .grid { grid-template-columns: 1fr; }
-    .portrait { position: static; max-width: 320px; }
+    .portrait { position: relative; top: 0; width: 100%; max-width: 360px; }
   }
 </style>

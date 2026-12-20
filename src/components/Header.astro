@@ -74,9 +74,9 @@ const isActive = (p: string) => bare === p || bare.startsWith(p + '/');
   /* double rule, like an old printed form */
   .nav::after { content: ''; position: absolute; left: var(--gutter); right: var(--gutter); bottom: -4px; border-bottom: 1px solid var(--line); }
 
+  /* Phones: keep every link visible by wrapping onto a second row (a hidden scroller hid Blog and Contact). */
   @media (max-width: 560px) {
-    .nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 18px; padding-bottom: 2px; }
-    .nav ul::-webkit-scrollbar { display: none; }
-    .nav li { flex: none; }
+    .nav ul { gap: 6px 18px; }
+    .nav a { display: inline-block; padding: 4px 0; }
   }
 </style>

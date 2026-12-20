@@ -34,10 +34,12 @@ const wordCount = words.length;
 const mlsa = work.find((w) => w.title.en.includes('Ambassador'));
 const since = parseInt(mlsa?.from || String(new Date().getFullYear()), 10);
 const years = new Date().getFullYear() - since;
+// "Open-source" counts only projects that link a public repo (some projects are work or private).
+const openSource = projects.filter((p) => p.data.repo).length;
 const stats = [
   { n: talks.length, label: h.stats.talks, eyebrow: `${talks.at(-1)?.year}–${talks[0]?.year}` },
   { n: papers.length, label: h.stats.papers, eyebrow: 'IEEE' },
-  { n: projects.length, label: h.stats.projects, eyebrow: 'GitHub' },
+  { n: openSource, label: h.stats.projects, eyebrow: 'GitHub' },
   { n: years, suffix: h.stats.plus, label: h.stats.years, eyebrow: `${h.stats.since} ${since}` },
 ];
 
@@ -55,6 +57,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 <Base lang={lang} full>
   <!-- Hero -->
   <section id="overview" class="hero">
+   <div class="hero-band">
     <div class="inner hero-copy">
       <p class="hero-name">{t(profile.name, lang)}</p>
       <h1 class="headline" set:html={accent(t(profile.headline, lang))} />
@@ -65,6 +68,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       </div>
       <div class="hero-social"><SocialIcons /></div>
     </div>
+   </div>
     <Terminal lang={lang} />
   </section>
 
@@ -107,7 +111,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
         </li>
       )}
       <li class="hl dark">
-        <p class="hl-copy">{h.hl.shipped[0]}<strong>{projects.length}{h.hl.shipped[1]}</strong>{h.hl.shipped[2]}</p>
+        <p class="hl-copy">{h.hl.shipped[0]}<strong>{openSource}{h.hl.shipped[1]}</strong>{h.hl.shipped[2]}</p>
         <div class="hl-art fan" aria-hidden="true">
           {projects.slice(0, 3).map((p, i) => <span class="card" style={`--i:${i}`}><b>{p.data.title.slice(0, 1)}</b></span>)}
         </div>
