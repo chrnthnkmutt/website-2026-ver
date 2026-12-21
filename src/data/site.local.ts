@@ -90,60 +90,194 @@ export const about = {
 };
 
 /** `from` may be left empty when the start date isn't known. */
-export type Row = { from: string; to: string; title: T; org: T; place: T; note?: T; url?: string; logo?: string; mark?: string };
+export type Row = { from: string; to: string; title: T; org: T; place: T; note?: T; points?: { en: string[]; th: string[] }; url?: string; logo?: string; mark?: string };
 
 export const work: Row[] = [
   {
     from: '2026', to: 'now',
+    title: { en: 'Guest Lecturer (CPE101 – Engineering Exploration)', th: 'อาจารย์พิเศษ (CPE101 – Engineering Exploration)' },
+    org: { en: "King Mongkut's University of Technology Thonburi (KMUTT)", th: 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.)' },
+    place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
+    note: { en: 'Sep 2026 – present', th: 'ก.ย. 2026 – ปัจจุบัน' },
+    points: {
+      en: [
+        'Taught around 160 freshmen the foundations of building a chatbot or chat pipeline connected to a model through an OpenAI-compatible API, using the low-code platform Langflow, and showed how the pipeline works',
+      ],
+      th: [
+        'สอนนักศึกษาปี 1 ราว 160 คนเรื่องพื้นฐานการสร้างแชตบอตหรือ chat pipeline ที่เชื่อมกับโมเดลผ่าน API ที่เข้ากันได้กับ OpenAI โดยใช้แพลตฟอร์ม low-code อย่าง Langflow และสาธิตการทำงานของไปป์ไลน์',
+      ],
+    },
+    url: 'https://www.kmutt.ac.th/',
+    logo: 'kmutt.png',
+  },
+  {
+    from: '2026', to: 'now',
     title: { en: 'Apprentice Research Engineer', th: 'วิศวกรวิจัยฝึกหัด (Apprentice)' },
-    org: { en: 'KBTG', th: 'กษิกร บิสเนท เทคโนโลยี กรุ๊ป' },
-    place: { en: 'Bangkok', th: 'กรุงเทพ' },
+    org: { en: 'KASIKORN Business-Technology Group (KBTG)', th: 'กษิกร บิสเนท เทคโนโลยี กรุ๊ป (KBTG)' },
+    place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
+    note: { en: 'Jun 2026 – present', th: 'มิ.ย. 2026 – ปัจจุบัน' },
+    points: {
+      en: [
+        'Research and build document intelligence solutions for information extraction (IE) and OCR, covering document verification for temple personnel opening bank accounts and bank statement tables for account and credit card applications',
+        'Develop Python API pipelines with Gemini models that OCR document images into structured data mapped to target columns, reducing manual data entry for bank employees',
+        'Evaluate outputs with auto-built dictionaries from OCR results checked within their own columns, and dual checks of predicted values against labeled images',
+      ],
+      th: [
+        'วิจัยและพัฒนาโซลูชัน document intelligence สำหรับ information extraction (IE) และ OCR ครอบคลุมการตรวจเอกสารของพระและบุคลากรวัดที่เปิดบัญชีธนาคาร และตารางจาก statement ธนาคารสำหรับการสมัครบัญชีและบัตรเครดิต',
+        'พัฒนาไปป์ไลน์ Python API ด้วยโมเดล Gemini ที่ OCR ภาพเอกสารเป็นข้อมูลโครงสร้างตามคอลัมน์เป้าหมาย ลดการคีย์ข้อมูลของพนักงานธนาคาร',
+        'ประเมินผลด้วยดิกชันนารีที่สร้างอัตโนมัติจากผล OCR เพื่อตรวจค่าภายในคอลัมน์ของตัวเอง และตรวจซ้ำสองทางระหว่างค่าที่ทำนายกับภาพที่ติดป้ายกำกับ',
+      ],
+    },
     logo: 'kbtg.png',
   },
   {
-    from: '2026', to: '2026',
-    title: { en: 'Course Instructor', th: 'ผู้สอนรายวิชา' },
-    org: { en: 'Thammasat Business School', th: 'คณะพาณิชยศาสตร์และการบัญชี มหาวิทยาลัยธรรมศาสตร์' },
+    from: '2026', to: 'now',
+    title: { en: 'Product Manager (University AI Product)', th: 'Product Manager (ผลิตภัณฑ์ AI ของมหาวิทยาลัย)' },
+    org: { en: "King Mongkut's University of Technology Thonburi (KMUTT)", th: 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.)' },
     place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
-    note: {
-      en: "Jan–Mar 2026. Taught the SMART Responsible AI course to Bachelor's of Accountancy students: the process and analytic thinking behind orchestrating prompts and AI tools.",
-      th: 'ม.ค.–มี.ค. 2026 สอนรายวิชา SMART Responsible AI ให้นักศึกษาปริญญาตรีสาขาการบัญชี ให้เข้าใจกระบวนการและการคิดเชิงวิเคราะห์ในการออกแบบพรอมต์และใช้เครื่องมือ AI',
+    note: { en: 'Jun 2026 – present', th: 'มิ.ย. 2026 – ปัจจุบัน' },
+    points: {
+      en: [
+        'Led MOD-SA, a student assistant chatbot for university students, answering questions on admissions, general information, tuition costs and scholarships',
+        'Managed a team of 6 juniors while contributing hands-on to the data ingestion and RAG pipeline, running models locally with Ollama',
+      ],
+      th: [
+        'นำทีม MOD-SA แชตบอตผู้ช่วยนักศึกษาที่ตอบคำถามเรื่องการรับสมัคร ข้อมูลทั่วไป ค่าเล่าเรียน และทุนการศึกษา',
+        'บริหารทีมรุ่นน้อง 6 คน พร้อมลงมือพัฒนาไปป์ไลน์การนำเข้าข้อมูลและ RAG โดยรันโมเดลบนเครื่องด้วย Ollama',
+      ],
+    },
+    url: 'https://www.kmutt.ac.th/',
+    logo: 'kmutt.png',
+  },
+  {
+    from: '2026', to: 'now',
+    title: { en: 'Course Instructor (BA355: SMART Responsible AI for BBA)', th: 'ผู้สอนรายวิชา (BA355: SMART Responsible AI for BBA)' },
+    org: { en: 'Thammasat University', th: 'มหาวิทยาลัยธรรมศาสตร์' },
+    place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
+    note: { en: 'Jan 2026 – present', th: 'ม.ค. 2026 – ปัจจุบัน' },
+    points: {
+      en: [
+        'Conducted lectures on the importance of AI and best practices for solving business problems',
+        'Focused specifically on Bachelor of Business Administration students, engaging them with the use of AI in the business world, including building their own solution as a capstone project',
+      ],
+      th: [
+        'บรรยายเรื่องความสำคัญของ AI และแนวปฏิบัติที่ดีในการแก้ปัญหาทางธุรกิจ',
+        'เน้นนักศึกษาระดับปริญญาตรีสาขาบริหารธุรกิจ ให้เห็นการใช้ AI ในโลกธุรกิจ รวมถึงการสร้างโซลูชันของตัวเองเป็นโปรเจกต์ปิดท้ายรายวิชา',
+      ],
     },
     url: 'https://www.tbs.tu.ac.th/',
     logo: 'thammasat-business-school.png',
+  },
+  {
+    from: '2026', to: '2026',
+    title: { en: 'AI Engineer Intern', th: 'นักศึกษาฝึกงานวิศวกร AI' },
+    org: { en: 'Bangkok Silicon Solutions (BKS)', th: 'Bangkok Silicon Solutions (BKS)' },
+    place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
+    note: { en: 'Jan–Mar 2026', th: 'ม.ค.–มี.ค. 2026' },
+    points: {
+      en: [
+        'Designed and created traditional and generative AI solutions for public and private sectors',
+        'Implemented High-Level Architecture Prototype and Mockup Solution, with AI integration for customer pre- and post-technical sales success',
+      ],
+      th: [
+        'ออกแบบและพัฒนาโซลูชัน AI ทั้งแบบดั้งเดิมและ Generative AI สำหรับภาครัฐและเอกชน',
+        'สร้างต้นแบบสถาปัตยกรรมระดับสูงและ mockup ของโซลูชัน พร้อมนำ AI เข้ามาช่วยงานก่อนและหลังการขายเชิงเทคนิค',
+      ],
+    },
+    logo: 'bangkok-silicon.png',
   },
   {
     from: '2025', to: '2025',
     title: { en: 'Data and AI Engineer Intern', th: 'นักศึกษาฝึกงานวิศวกรข้อมูลและ AI' },
     org: { en: 'Seven Peaks Software', th: 'Seven Peaks Software' },
     place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
-    note: {
-      en: 'Jun–Aug 2025. Supported the design and implementation of scalable data solutions on Snowflake for a variety of client environments, focusing on data & AI implementation and performance. Led migrations from legacy systems to Snowflake for cost-efficient, high-performing analytics.',
-      th: 'มิ.ย.–ส.ค. 2025 ร่วมออกแบบและพัฒนาโซลูชันข้อมูลที่ขยายได้บน Snowflake สำหรับลูกค้าหลายราย เน้นการนำ Data & AI ไปใช้งานและการปรับประสิทธิภาพ และนำการย้ายระบบเดิมมาสู่ Snowflake เพื่อแพลตฟอร์มวิเคราะห์ที่คุ้มค่าและเร็วขึ้น',
+    note: { en: 'Jun–Aug 2025', th: 'มิ.ย.–ส.ค. 2025' },
+    points: {
+      en: [
+        'Designed and created Generative AI solutions for internal products and partner organizations',
+        'Implemented High-Level Architecture using Snowflake Cortex AI and low-code platforms (n8n, Langflow)',
+        'Highlight project: automated lead qualification processes to streamline sales evaluation',
+      ],
+      th: [
+        'ออกแบบและพัฒนาโซลูชัน Generative AI สำหรับผลิตภัณฑ์ภายในและองค์กรพันธมิตร',
+        'สร้างสถาปัตยกรรมระดับสูงด้วย Snowflake Cortex AI และแพลตฟอร์ม low-code (n8n, Langflow)',
+        'โปรเจกต์เด่นคือการทำ lead qualification อัตโนมัติเพื่อให้ทีมขายประเมินได้เร็วขึ้น',
+      ],
     },
     url: 'https://sevenpeakssoftware.com/',
     logo: 'seven-peaks.png',
   },
   {
-    from: '2024', to: 'now',
-    title: { en: 'Research Assistant, AI Research Accelerated Program (RAP)', th: 'ผู้ช่วยวิจัย โครงการ AI Research Accelerated Program (RAP)' },
-    org: { en: 'Computer Engineering Department, KMUTT', th: 'ภาควิชาวิศวกรรมคอมพิวเตอร์ มจธ.' },
+    from: '2025', to: '2025',
+    title: { en: 'Super AI Engineer Apprentice (Season 5, Level 2)', th: 'Super AI Engineer Apprentice (Season 5, Level 2)' },
+    org: { en: 'Artificial Intelligence Association of Thailand (AIAT)', th: 'สมาคมปัญญาประดิษฐ์ประเทศไทย (AIAT)' },
     place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
-    note: {
-      en: 'Researching humor context in small language models under the supervision of Asst. Prof. Dr. Natthanart Muansuwan.',
-      th: 'วิจัยบริบทของอารมณ์ขันในโมเดลภาษาขนาดเล็ก ภายใต้การดูแลของ Asst. Prof. Dr. Natthanart Muansuwan',
+    note: { en: 'Jun–Jul 2025', th: 'มิ.ย.–ก.ค. 2025' },
+    points: {
+      en: [
+        'Participated in intensive AI training and development, specializing in advanced machine learning applications and generative AI frameworks',
+        'Collaborated with industry experts and peers to design, train, and deploy scalable AI models, applying best practices in data engineering and MLOps',
+      ],
+      th: [
+        'เข้าร่วมการอบรมและพัฒนา AI เข้มข้น เน้นแอปพลิเคชันแมชชีนเลิร์นนิงขั้นสูงและเฟรมเวิร์ก Generative AI',
+        'ทำงานร่วมกับผู้เชี่ยวชาญในอุตสาหกรรมและเพื่อนร่วมโครงการเพื่อออกแบบ ฝึก และ deploy โมเดล AI ที่ขยายได้ ด้วยแนวปฏิบัติที่ดีด้านวิศวกรรมข้อมูลและ MLOps',
+      ],
+    },
+    logo: 'aiat.png',
+  },
+  {
+    from: '2024', to: '2026',
+    title: { en: 'Research Assistant, Research Acceleration Program (NLP)', th: 'ผู้ช่วยวิจัย โครงการ Research Acceleration Program (NLP)' },
+    org: { en: "King Mongkut's University of Technology Thonburi (KMUTT)", th: 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.)' },
+    place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
+    note: { en: 'Nov 2024 – May 2026', th: 'พ.ย. 2024 – พ.ค. 2026' },
+    points: {
+      en: [
+        'Conducted research on Small Language Models (SLMs) capabilities & optimization in humor and mental health contexts',
+        'Focused specifically on Humor Generation Finetuning within the Thai context and published findings at ECTI-CON 2025 (Chulalongkorn University)',
+      ],
+      th: [
+        'วิจัยความสามารถและการปรับแต่งโมเดลภาษาขนาดเล็ก (SLM) ในบริบทของอารมณ์ขันและสุขภาพจิต',
+        'เน้นการ fine-tune เพื่อสร้างมุกตลกในบริบทภาษาไทย และตีพิมพ์ผลงานที่ ECTI-CON 2025 (จุฬาลงกรณ์มหาวิทยาลัย)',
+      ],
     },
     url: 'https://www.cpe.kmutt.ac.th/',
     logo: 'kmutt.png',
   },
   {
+    from: '2023', to: '2023',
+    title: { en: 'Teaching Assistant (UX/UI Course)', th: 'ผู้ช่วยสอน (วิชา UX/UI)' },
+    org: { en: "King Mongkut's University of Technology Thonburi (KMUTT)", th: 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.)' },
+    place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
+    note: { en: 'Aug–Dec 2023', th: 'ส.ค.–ธ.ค. 2023' },
+    points: {
+      en: [
+        'Assisted the course lecturer and conducted tutoring sessions for special UI topics',
+      ],
+      th: [
+        'ช่วยอาจารย์ผู้สอนและจัดติวหัวข้อพิเศษด้าน UI',
+      ],
+    },
+    url: 'https://www.kmutt.ac.th/',
+    logo: 'kmutt.png',
+  },
+  {
     from: '2023', to: 'now',
-    title: { en: 'Gold Microsoft Learn Student Ambassador', th: 'Gold Microsoft Learn Student Ambassador' },
+    title: { en: 'Microsoft Student Ambassador (Gold/Senior)', th: 'Microsoft Student Ambassador (Gold/Senior)' },
     org: { en: 'Microsoft', th: 'Microsoft' },
-    place: { en: 'Thailand', th: 'ประเทศไทย' },
-    note: {
-      en: 'Technology evangelist, blog contributor and public speaker on Data + AI and its use cases. Representing Thailand as Student Tech Lead.',
-      th: 'ผู้เผยแพร่เทคโนโลยี นักเขียนบล็อก และวิทยากรด้าน Data + AI และการนำไปใช้งาน เป็นตัวแทนประเทศไทยในฐานะ Student Tech Lead',
+    place: { en: 'Remote / Hybrid', th: 'Remote / Hybrid' },
+    note: { en: 'Apr 2023 – present', th: 'เม.ย. 2023 – ปัจจุบัน' },
+    points: {
+      en: [
+        'Authored technical blogs (via Medium) and conducted sessions on new Microsoft and open-source technologies',
+        'Created opportunities to bring tech and AI solutions to the community through sessions, content and events',
+        'Contributed to Azure AI and Microsoft Foundry models research experiments and community building',
+      ],
+      th: [
+        'เขียนบล็อกเทคนิค (ผ่าน Medium) และจัดเซสชันเกี่ยวกับเทคโนโลยีใหม่ของ Microsoft และโอเพนซอร์ส',
+        'สร้างโอกาสนำเทคโนโลยีและโซลูชัน AI สู่ชุมชนผ่านเซสชัน เนื้อหา และกิจกรรม และ',
+        'ร่วมการทดลองวิจัยโมเดลบน Azure AI และ Microsoft Foundry รวมถึงสร้างชุมชน',
+      ],
     },
     url: 'https://www.microsoft.com/',
     logo: 'microsoft.svg',
@@ -152,13 +286,31 @@ export const work: Row[] = [
 
 export const education: Row[] = [
   {
-    from: '', to: 'now',
-    title: { en: 'Computer Engineering (International Program)', th: 'วิศวกรรมคอมพิวเตอร์ (หลักสูตรนานาชาติ)' },
+    from: '2022', to: '2026',
+    title: { en: 'Bachelor of Engineering in Computer Engineering (International Program)', th: 'วิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมคอมพิวเตอร์ (หลักสูตรนานาชาติ)' },
     org: { en: "King Mongkut's University of Technology Thonburi (KMUTT)", th: 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (มจธ.)' },
     place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
-    note: { en: 'Undergraduate student.', th: 'นักศึกษาระดับปริญญาตรี' },
+    note: { en: 'Aug 2022 – May 2026', th: 'ส.ค. 2022 – พ.ค. 2026' },
+    points: {
+      en: [
+        'Relevant coursework: Data Models, MLOps, Big Data Engineering, Database Systems, Data Mining, Text Analytics, Software Engineering, Operating Systems, Business Intelligence, Humanities Computing',
+        'Total GPAX: 3.35 (Second Class Honor)',
+      ],
+      th: [
+        'รายวิชาที่เกี่ยวข้อง: Data Models, MLOps, Big Data Engineering, Database Systems, Data Mining, Text Analytics, Software Engineering, Operating Systems, Business Intelligence, Humanities Computing',
+        'เกรดเฉลี่ยสะสม (GPAX): 3.35 (เกียรตินิยมอันดับ 2)',
+      ],
+    },
     url: 'https://www.kmutt.ac.th/',
     logo: 'kmutt.png',
+  },
+  {
+    from: '2010', to: '2022',
+    title: { en: 'Science and Mathematics (Modern Language, Regular Program)', th: 'วิทยาศาสตร์-คณิตศาสตร์ (ภาษาสมัยใหม่ หลักสูตรปกติ)' },
+    org: { en: 'Assumption College Samutprakarn', th: 'โรงเรียนอัสสัมชัญสมุทรปราการ' },
+    place: { en: 'Samut Prakan', th: 'สมุทรปราการ' },
+    note: { en: 'May 2010 – Feb 2022', th: 'พ.ค. 2010 – ก.พ. 2022' },
+    logo: 'assumption-college.png',
   },
 ];
 

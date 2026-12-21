@@ -27,6 +27,7 @@ const years = (r: Row) => (!r.from ? end(r.to) : r.from === r.to ? r.from : `${r
           <strong class="ttl">{t(r.title, lang)}</strong>
           <span class="org">{r.url ? <a href={r.url} target="_blank" rel="noopener">{t(r.org, lang)}</a> : t(r.org, lang)}</span>
           {r.note && <span class="note muted">{t(r.note, lang)}</span>}
+          {r.points && <ul class="pts">{r.points[lang].map((x) => <li>{x}</li>)}</ul>}
         </td>
         <td class="place mono muted">{t(r.place, lang)}</td>
       </tr>
@@ -56,6 +57,8 @@ const years = (r: Row) => (!r.from ? end(r.to) : r.from === r.to ? r.from : `${r
   .ttl { font-weight: 700; display: block; }
   .org { display: block; }
   .note { display: block; font-size: 15px; margin-top: 4px; }
+  .pts { margin: 6px 0 0; padding-left: 18px; font-size: 15px; color: var(--muted); }
+  .pts li + li { margin-top: 3px; }
   .place { text-align: right; white-space: nowrap; padding-top: 17px; width: 1%; }
   @media (max-width: 560px) {
     .place { display: none; }
