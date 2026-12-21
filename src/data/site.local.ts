@@ -10,8 +10,7 @@ type T = Record<Lang, string>;
 export const t = (v: T | string, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
 
 export const profile = {
-  /** Thai spelling not on the old site — replace th with the correct Thai name. */
-  name: { en: 'Charunthon Limseelo', th: 'Charunthon Limseelo' } as T,
+  name: { en: 'Charunthon Limseelo', th: 'ชลันธร ลิ้มสีโล' } as T,
   nickname: { en: 'Boat', th: 'โบ๊ท' } as T,
   handle: 'boatchrnthn',
   role: { en: 'AI researcher & Gold Microsoft Learn Student Ambassador', th: 'นักวิจัย AI และ Gold Microsoft Learn Student Ambassador' } as T,
@@ -49,7 +48,7 @@ export const profile = {
 };
 
 export const about = {
-  /** Bold lead-in for the homepage statement paragraph (followed by paragraphs[0]). */
+  /** Bold lead-in for the homepage statement paragraph. */
   lead: { en: 'Call me Boat.', th: 'เรียกผมว่าโบ๊ทก็ได้ครับ' } as T,
   /** Short statement shown after the lead on the homepage (the full bio is on the About page). */
   statement: {
@@ -58,31 +57,17 @@ export const about = {
   } as T,
   paragraphs: [
     {
-      en: "My name is Charunthon Limseelo, and you can call me Boat. I'm a Computer Engineering (International Program) student at King Mongkut's University of Technology Thonburi. My research focuses on Small Language Models for AI applications, including Meta's Llama and Microsoft's Phi, applying them to real-world scenarios and recommending suitable models for specific use cases.",
-      th: 'ผมชื่อ Charunthon Limseelo เรียกผมว่าโบ๊ทก็ได้ครับ ตอนนี้เป็นนักศึกษาวิศวกรรมคอมพิวเตอร์ (หลักสูตรนานาชาติ) มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี งานวิจัยของผมเน้นเรื่องโมเดลภาษาขนาดเล็ก (SLM) สำหรับงาน AI เช่น Llama ของ Meta และ Phi ของ Microsoft โดยนำไปใช้กับสถานการณ์จริง และแนะนำโมเดลที่เหมาะกับแต่ละการใช้งาน',
-    },
-    {
-      en: 'Currently, I am a Gold Microsoft Learn Student Ambassador and Student Tech Lead in Thailand. My main role is to be a technology evangelist, blog contributor and public speaker, engaging people to learn about new innovations and technologies, particularly in Data + AI and their use cases. I work not only with Azure services but also with on-edge devices like small language models.',
-      th: 'ปัจจุบันผมเป็น Gold Microsoft Learn Student Ambassador และ Student Tech Lead ประเทศไทย บทบาทหลักคือเป็นผู้เผยแพร่เทคโนโลยี เขียนบล็อก และเป็นวิทยากร ชวนให้ผู้คนได้เรียนรู้นวัตกรรมและเทคโนโลยีใหม่ ๆ โดยเฉพาะด้าน Data + AI และการนำไปใช้งาน ไม่ได้ทำแค่กับบริการของ Azure แต่รวมถึงอุปกรณ์ปลายทางอย่างโมเดลภาษาขนาดเล็กด้วย',
-    },
-    {
-      en: "I'm a researcher at the NLP Lab under the Research Accelerated Program at KMUTT, working on humor context in small language models under the supervision of Asst. Prof. Dr. Natthanart Muansuwan.",
-      th: 'ผมเป็นนักวิจัยที่ NLP Lab ภายใต้โครงการ Research Accelerated Program ของ มจธ. ศึกษาเรื่องบริบทของอารมณ์ขันในโมเดลภาษาขนาดเล็ก ภายใต้การดูแลของ Asst. Prof. Dr. Natthanart Muansuwan',
-    },
-    {
-      en: 'Previously, I was a Google Developer Student at GDSC KMUTT as an event speaker, presenting many cases based on Google Cloud Platform features. I left this role in 2022 to continue with MLSA.',
-      th: 'ก่อนหน้านี้ผมเป็น Google Developer Student ที่ GDSC KMUTT ในฐานะวิทยากร นำเสนอกรณีศึกษาจากฟีเจอร์ของ Google Cloud Platform และออกจากบทบาทนี้ในปี 2022 เพื่อมาทำ MLSA ต่อ',
-    },
-    {
-      en: 'In my spare time, I write tech blogs for organizations like KBTG, Spark Tech Thailand, Azure Community Thailand, CreatorsGarten, Microsoft and BornToDev. I also collaborated with The Parliament in the first half of 2024. Beyond AI, I have experience in Azure cloud computing, data engineering, and electrical analysis for sustainable energy applications.',
-      th: 'ในเวลาว่าง ผมเขียนบล็อกเทคโนโลยีให้กับองค์กรอย่าง KBTG, Spark Tech Thailand, Azure Community Thailand, CreatorsGarten, Microsoft และ BornToDev และเคยร่วมงานกับรัฐสภาในช่วงครึ่งแรกของปี 2024 นอกจากด้าน AI แล้ว ผมยังมีประสบการณ์ด้าน Azure Cloud Computing วิศวกรรมข้อมูล และการวิเคราะห์ระบบไฟฟ้าเพื่อพลังงานที่ยั่งยืน',
+      en: 'Charunthon Limseelo (known as Boat) is a Bangkok-based AI researcher, computer engineering student at KMUTT, Apprentice Research Engineer at KBTG, and Gold/Senior Microsoft Student Ambassador. His work centers on small language models (SLMs), local AI deployment, cloud computing, and developer community education across Thailand.',
+      th: 'ชลันธร ลิ้มสีโล (โบ๊ท) เป็นนักวิจัย AI ในกรุงเทพฯ นักศึกษาวิศวกรรมคอมพิวเตอร์ที่ มจธ. Apprentice Research Engineer ที่ KBTG และ Gold/Senior Microsoft Student Ambassador งานของเขาเน้นโมเดลภาษาขนาดเล็ก (SLM) การใช้งาน AI บนเครื่องตัวเอง คลาวด์คอมพิวติ้ง และการให้ความรู้แก่ชุมชนนักพัฒนาทั่วประเทศไทย',
     },
   ] as T[],
-  /** Shown under "Off the clock" on the About page. */
-  offClock: [
-    { en: 'Tech blogging for KBTG, Spark Tech Thailand, CreatorsGarten, BornToDev and more', th: 'เขียนบล็อกเทคโนโลยีให้ KBTG, Spark Tech Thailand, CreatorsGarten, BornToDev และอื่น ๆ' },
-    { en: 'Speaking at community events, from PyCon to .NET Conf Thailand', th: 'เป็นวิทยากรในงานชุมชน ตั้งแต่ PyCon ถึง .NET Conf Thailand' },
-    { en: 'Collaborated with The Parliament, first half of 2024', th: 'ร่วมงานกับรัฐสภา ช่วงครึ่งแรกของปี 2024' },
+  /** "Roles & Background" list on the About page. */
+  roles: [
+    { en: 'Apprentice Research Engineer at KASIKORN Business-Technology Group (KBTG), starting June 2026.', th: 'Apprentice Research Engineer ที่ KASIKORN Business-Technology Group (KBTG) ตั้งแต่มิถุนายน 2026' },
+    { en: 'Gold / Senior Microsoft Learn Student Ambassador, writing technical blogs, running sessions, and working on Azure AI and local model experiments.', th: 'Gold / Senior Microsoft Learn Student Ambassador เขียนบล็อกเทคนิค จัดเซสชัน และทดลองด้าน Azure AI และโมเดลที่รันบนเครื่อง' },
+    { en: 'Course Instructor for BA355: SMART Responsible AI (BBA) at Thammasat University, starting January 2026.', th: 'ผู้สอนรายวิชา BA355: SMART Responsible AI (BBA) ที่มหาวิทยาลัยธรรมศาสตร์ ตั้งแต่มกราคม 2026' },
+    { en: 'Research Assistant in the Research Acceleration Program (NLP) at King Mongkut\'s University of Technology Thonburi (KMUTT), focusing on SLMs, Thai humor generation, and mental health contexts.', th: 'ผู้ช่วยวิจัยในโครงการ Research Acceleration Program (NLP) ที่ มจธ. เน้นโมเดลภาษาขนาดเล็ก การสร้างมุกตลกภาษาไทย และบริบทด้านสุขภาพจิต' },
+    { en: 'Earlier experience includes an AI Engineer Intern stint at Bangkok Silicon (early 2026) and public speaking with Google GDGoC and CreatorsGarten.', th: 'ประสบการณ์ก่อนหน้า ได้แก่ AI Engineer Intern ที่ Bangkok Silicon (ต้นปี 2026) และการเป็นวิทยากรกับ Google GDGoC และ CreatorsGarten' },
   ] as T[],
   facts: [
     { k: { en: 'Based', th: 'อยู่ที่' }, v: { en: 'Bangkok, Thailand', th: 'กรุงเทพฯ ประเทศไทย' } },
@@ -90,42 +75,17 @@ export const about = {
     { k: { en: 'Focus', th: 'สนใจ' }, v: { en: 'Small language models, Data + AI', th: 'โมเดลภาษาขนาดเล็ก, Data + AI' } },
     { k: { en: 'Community', th: 'ชุมชน' }, v: { en: 'Microsoft Learn Student Ambassadors', th: 'Microsoft Learn Student Ambassadors' } },
   ] as { k: T; v: T }[],
-  /** Skills, grouped. Items are kept in English. */
+  /** Skills, grouped (from the CV). Items are kept in English. */
   toolkit: [
-    {
-      group: { en: 'Programming & development', th: 'การเขียนโปรแกรมและพัฒนา' },
-      items: [
-        'Python, JavaScript, TypeScript, C, C#, R, HTML5, CSS3',
-        'React, Next.js, Node.js, .NET, TailwindCSS',
-        'MongoDB, MySQL, Supabase, Firebase, Databricks',
-        'Git, Docker, VS Code',
-      ],
-    },
-    {
-      group: { en: 'Cloud & AI platforms', th: 'คลาวด์และแพลตฟอร์ม AI' },
-      items: [
-        'Azure Machine Learning, Azure Databricks, Azure AI Foundry',
-        'Small language models (Phi, Llama, Qwen), Ollama, Streamlit',
-        'Microsoft Foundry Local, ONNX Runtime optimization',
-        'ETL pipelines, Power BI, Microsoft Fabric, data lakes',
-      ],
-    },
-    {
-      group: { en: 'Research & analytics', th: 'งานวิจัยและการวิเคราะห์' },
-      items: [
-        'Time series analysis: SARIMA for temperature anomaly prediction',
-        'NLP research: humor context in small language models',
-        'Electrical analysis: thermal imaging for circuits, Proteus, Arduino, FLUKE',
-      ],
-    },
-    {
-      group: { en: 'Environment', th: 'สภาพแวดล้อมการทำงาน' },
-      items: [
-        'Windows with WSL, Linux',
-        'VS Code, Jupyter Notebooks',
-        'Git, GitHub · npm, pip, conda',
-      ],
-    },
+    { group: { en: 'Programming & web', th: 'การเขียนโปรแกรมและเว็บ' }, items: ['Python, SQL, JavaScript (Bun and Node.js based)', 'React, Vite, Tailwind, Sanity, Astro'] },
+    { group: { en: 'AI & machine learning', th: 'AI และแมชชีนเลิร์นนิง' }, items: ['Microsoft Foundry, PyTorch, TensorFlow, Unsloth', 'RAG, Agentic AI, Model Fine-tuning', 'Small Language Models (SLMs), MLOps'] },
+    { group: { en: 'Integration & APIs', th: 'การเชื่อมต่อและ API' }, items: ['REST APIs, LLM API Development', 'Slack API, Gmail API, n8n Workflow Integration'] },
+    { group: { en: 'Data engineering', th: 'วิศวกรรมข้อมูล' }, items: ['Snowflake, Big Data Engineering', 'Data Transformation (PDF to CSV)'] },
+    { group: { en: 'Analytics & BI', th: 'การวิเคราะห์และ BI' }, items: ['Power BI, Tableau, RStudio'] },
+    { group: { en: 'Cloud & DevOps', th: 'คลาวด์และ DevOps' }, items: ['Microsoft Azure, Google Cloud Platform (GCP)', 'Docker, Kubernetes, Git/GitHub'] },
+    { group: { en: 'Tools & automation', th: 'เครื่องมือและระบบอัตโนมัติ' }, items: ['Langflow, Dify, n8n', 'Jupyter/Google Colab, VS Code, Figma, Microsoft 365'] },
+    { group: { en: 'Customer-facing', th: 'การทำงานร่วมกับลูกค้า' }, items: ['Requirements Gathering, Solution Prototyping & Demos', 'Technical Writing, Public Speaking', 'Stakeholder Communication, Leadership'] },
+    { group: { en: 'Languages', th: 'ภาษา' }, items: ['Thai (Native), English (Fluent)'] },
   ] as { group: T; items: string[] }[],
 };
 
@@ -135,7 +95,7 @@ export type Row = { from: string; to: string; title: T; org: T; place: T; note?:
 export const work: Row[] = [
   {
     from: '2026', to: 'now',
-    title: { en: 'Research Engineer', th: 'วิศวกรวิจัย' },
+    title: { en: 'Apprentice Research Engineer', th: 'วิศวกรวิจัยฝึกหัด (Apprentice)' },
     org: { en: 'KBTG', th: 'กษิกร บิสเนท เทคโนโลยี กรุ๊ป' },
     place: { en: 'Bangkok', th: 'กรุงเทพ' },
     logo: 'kbtg.png',
@@ -220,6 +180,22 @@ const ME = '*Charunthon Limseelo*';
 
 /** Papers and talks, newest first. Put your own name in *asterisks* to bold it. */
 export const publications: Publication[] = [
+  {
+    year: '2026', date: '2026-11-23', type: 'talk', kind: 'conference',
+    title: 'Sustainable Linguistic Computing: An Exploratory Cross-Platform Energy Benchmark of a Small Language Model Using Thai as the Test Language',
+    authors: ME, venue: 'eNergetics 2026 · Online',
+  },
+  {
+    year: '2026', type: 'conference',
+    title: 'Sustainable Linguistic Computing: An Exploratory Cross-Platform Energy Benchmark of a Small Language Model Using Thai as the Test Language',
+    authors: 'Nuttanart Muansuwan, *Charunthon Limseelo*, Watin Promfiy, Paweekorn Soratyathorn',
+    venue: 'eNergetics 2026',
+  },
+  {
+    year: '2026', date: '2026-10-03', type: 'talk', kind: 'meetup',
+    title: 'Making Retro Formula 1 Game with GPT-6 Luna',
+    authors: ME, venue: 'OpenAI DevDay Exchange Community: Bangkok',
+  },
   {
     year: '2026', date: '2026-06-01', type: 'talk', kind: 'meetup',
     title: 'Local models, developer control, and the future of AI runtimes',

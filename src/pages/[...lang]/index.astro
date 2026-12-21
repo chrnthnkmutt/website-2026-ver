@@ -38,7 +38,7 @@ const years = new Date().getFullYear() - since;
 const openSource = projects.filter((p) => p.data.repo).length;
 const stats = [
   { n: talks.length, label: h.stats.talks, eyebrow: `${talks.at(-1)?.year}–${talks[0]?.year}` },
-  { n: papers.length, label: h.stats.papers, eyebrow: 'IEEE' },
+  { n: papers.length, label: h.stats.papers, eyebrow: `${papers.at(-1)?.year}–${papers[0]?.year}` },
   { n: openSource, label: h.stats.projects, eyebrow: 'GitHub' },
   { n: years, suffix: h.stats.plus, label: h.stats.years, eyebrow: `${h.stats.since} ${since}` },
 ];

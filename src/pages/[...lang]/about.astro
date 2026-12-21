@@ -31,9 +31,9 @@ const u = ui[lang].about;
         {about.facts.map((f) => (<div><dt class="mono muted">{t(f.k, lang)}</dt><dd>{t(f.v, lang)}</dd></div>))}
       </dl>
 
-      <h2 class="label sub">{u.elsewhere}</h2>
+      <h2 class="label sub">{u.roles}</h2>
       <ul class="off">
-        {about.offClock.map((o, i) => <li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span>{t(o, lang)}</li>)}
+        {about.roles.map((o, i) => <li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span>{t(o, lang)}</li>)}
       </ul>
 
       <h2 class="label sub">{u.toolkit}</h2>
