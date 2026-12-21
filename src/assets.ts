@@ -4,10 +4,11 @@
  * the site uses it instead of the remote URL.
  */
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import REMOTE from './remote-assets.json';
 
-const publicDir = fileURLToPath(new URL('../public', import.meta.url));
+// Resolve from the project root (not import.meta.url): in a production build this module is bundled
+// into dist/, so a path relative to it points at the wrong folder and the local copy is never found.
+const publicDir = process.cwd() + '/public';
 
 /** Every remote asset the site uses: local path → remote URL (shared with scripts/fetch-assets.mjs). */
 export const REMOTE_ASSETS: Record<string, string> = REMOTE;
