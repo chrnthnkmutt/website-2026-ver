@@ -112,7 +112,7 @@ export const work: Row[] = [
   },
   {
     from: '2026', to: 'now',
-    title: { en: 'Apprentice Research Engineer', th: 'วิศวกรวิจัยฝึกหัด (Apprentice)' },
+    title: { en: 'Apprentice Research Engineer', th: 'วิศวกรวิจัยฝีกหัด (Apprentice Research Engineer)' },
     org: { en: 'KASIKORN Business-Technology Group (KBTG)', th: 'กษิกร บิสเนท เทคโนโลยี กรุ๊ป (KBTG)' },
     place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
     note: { en: 'Jun 2026 – present', th: 'มิ.ย. 2026 – ปัจจุบัน' },
@@ -142,7 +142,7 @@ export const work: Row[] = [
         'Managed a team of 6 juniors while contributing hands-on to the data ingestion and RAG pipeline, running models locally with Ollama',
       ],
       th: [
-        'นำทีม MOD-SA แชตบอตผู้ช่วยนักศึกษาที่ตอบคำถามเรื่องการรับสมัคร ข้อมูลทั่วไป ค่าเล่าเรียน และทุนการศึกษา',
+        'นำทีม MOD-SA แชตบอตผู้ช่วยนักศึกษาที่ตอบคำถามเรื่องการรับสมัคร ข้อมูลทั่วไป ค่าเล่าเรียน ข้อมูลตารางการเรียน และทุนการศึกษา',
         'บริหารทีมรุ่นน้อง 6 คน พร้อมลงมือพัฒนาไปป์ไลน์การนำเข้าข้อมูลและ RAG โดยรันโมเดลบนเครื่องด้วย Ollama',
       ],
     },
