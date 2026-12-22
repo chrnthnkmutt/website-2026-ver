@@ -113,7 +113,7 @@ export const work: Row[] = [
   {
     from: '2026', to: 'now',
     title: { en: 'Apprentice Research Engineer', th: 'วิศวกรวิจัยฝีกหัด (Apprentice Research Engineer)' },
-    org: { en: 'KASIKORN Business-Technology Group (KBTG)', th: 'กษิกร บิสเนท เทคโนโลยี กรุ๊ป (KBTG)' },
+    org: { en: 'KASIKORN Business-Technology Group (KBTG)', th: 'บริษัท กษิกร บิสเนท เทคโนโลยี กรุ๊ป (KBTG)' },
     place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
     note: { en: 'Jun 2026 – present', th: 'มิ.ย. 2026 – ปัจจุบัน' },
     points: {
@@ -171,7 +171,7 @@ export const work: Row[] = [
   {
     from: '2026', to: '2026',
     title: { en: 'AI Engineer Intern', th: 'นักศึกษาฝึกงานวิศวกร AI' },
-    org: { en: 'Bangkok Silicon Solutions (BKS)', th: 'Bangkok Silicon Solutions (BKS)' },
+    org: { en: 'Bangkok Silicon Solutions (BKS)', th: 'บริษัท Bangkok Silicon Solutions (BKS)' },
     place: { en: 'Bangkok', th: 'กรุงเทพฯ' },
     note: { en: 'Jan–Mar 2026', th: 'ม.ค.–มี.ค. 2026' },
     points: {
