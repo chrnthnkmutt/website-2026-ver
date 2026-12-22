@@ -31,6 +31,8 @@ const clean = (v) => {
   return v;
 };
 
+// Fetch all content in one query to avoid multiple round trips.
+
 const query = `{
   "profile": *[_id == "profile"][0]{ ..., "photo": photo.asset->url, "cv": cv.asset->url },
   "about": *[_id == "about"][0],
@@ -46,6 +48,8 @@ const row = (e) => clean({ from: e.from ?? '', to: e.to ?? '', title: e.title, o
 const profile = clean(data.profile ?? {});
 // The site expects `headline` etc. as plain {en,th}; drop the helper-only field.
 delete profile.headlineHelp;
+
+// Write the JSON file for the site to read.
 
 const cms = {
   profile,
