@@ -29,7 +29,7 @@ export const profile = {
   timezone: 'Asia/Bangkok',
   email: 'boat.charunthon@gmail.com',
   photo: a('/images/portrait.jpg'),
-  cv: a('/cv.pdf'),
+  cv: '/downloads/CurriculumVitae.pdf',
   /** Link shown as "source" in the footer. Point it at this site's repo once it's on GitHub. */
   source: 'https://github.com/chrnthnkmutt',
   socials: [

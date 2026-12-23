@@ -242,7 +242,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     <p class="hero-sub">{h.closingLead}</p>
     <div class="ctas">
       <a class="pill" href={href(lang, '/contact')}>{h.local.hello}</a>
-      <a class="pill ghost" href={profile.cv}>{h.cv}</a>
+      <a class="pill ghost" href={profile.cv} download>{h.cv}</a>
     </div>
     <div class="closing-mail"><CopyEmail lang={lang} /></div>
   </section>

@@ -29,7 +29,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
 const ogAlt = `${name} — ${shortRole}, blueprint-style portfolio card`;
 const path = Astro.url.pathname;
 const bare = path.replace(/^\/th(?=\/|$)/, '').replace(/\/$/, '') || '/';
-const sheets = ['/about', '/experience', '/projects', '/publications', '/blog', '/contact'];
+const sheets = ['/about', '/experience', '/projects', '/publications', '/blog', '/contact', '/miscellaneous'];
 const sheet = sheets.findIndex((p) => bare === p || bare.startsWith(p + '/')) + 1;
 const fig = String(sheet).padStart(2, '0');
 ---

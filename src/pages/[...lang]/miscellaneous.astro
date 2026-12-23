@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const copy = {
+  en: {
+    title: 'Miscellaneous',
+    lead: 'Resources and materials available to download.',
+    resource: 'Slide brand guidelines',
+    description: 'The Blueprint slide template and brand guidelines in PowerPoint format.',
+    download: 'Download PowerPoint',
+  },
+  th: {
+    title: 'เบ็ดเตล็ด',
+    lead: 'รวมทรัพยากรและเอกสารสำหรับดาวน์โหลด',
+    resource: 'แนวทางการออกแบบสไลด์',
+    description: 'เทมเพลตสไลด์และแนวทางการออกแบบ Blueprint ในรูปแบบ PowerPoint',
+    download: 'ดาวน์โหลด PowerPoint',
+  },
+}[lang];
+---
+<Base lang={lang} title={copy.title} description={copy.lead}>
+  <header class="page-head">
+    <span class="kicker reveal">FIG. 07 / MISCELLANEOUS</span>
+    <h1 class="display reveal reveal-2">{copy.title}</h1>
+    <p class="lead reveal reveal-3">{copy.lead}</p>
+  </header>
+  <section class="resource reveal" aria-labelledby="resource-title">
+    <span class="file-type mono">PPTX</span>
+    <div>
+      <h2 id="resource-title">{copy.resource}</h2>
+      <p>{copy.description}</p>
+    </div>
+    <a class="download mono" href="/downloads/blueprint-slides-template.pptx" download>
+      {copy.download} <span aria-hidden="true">↓</span>
+    </a>
+  </section>
+</Base>
+
+<style>
+  .resource p { color: var(--muted); margin: 8px 0 0; }
+  .resource {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 22px; border: 1px solid var(--line); background: var(--card);
+  }
+  .file-type { color: var(--kicker); border: 1px solid var(--line); padding: 8px; font-size: 12px; }
+  h2 { margin: 0; font-size: 22px; font-weight: 600; }
+  .download {
+    margin-left: auto; display: inline-flex; gap: 12px; align-items: center;
+    padding: 10px 14px; border: 1px solid var(--ink); background: var(--ink);
+    color: var(--bg); text-decoration: none; font-size: 13px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .resource { animation-delay: .24s; }
+    .download, .download span { transition: transform .2s ease; }
+    .download:hover { transform: translateY(-2px); }
+    .download:hover span { transform: translateY(2px); }
+  }
+  .download:hover, .download:focus-visible { outline: 2px solid var(--kicker); outline-offset: 2px; }
+  @media (max-width: 560px) { .download { margin-left: 0; } }
+</style>
