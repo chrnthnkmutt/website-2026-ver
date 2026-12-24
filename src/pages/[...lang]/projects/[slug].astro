@@ -49,6 +49,39 @@ const { Content, data } = project;
   )}
 </Base>
 
+<script>
+  async function renderDiagrams() {
+    const blocks = document.querySelectorAll('.prose pre[data-language="mermaid"]');
+    if (!blocks.length) return;
+
+    const { default: mermaid } = await import('mermaid');
+    await document.fonts.ready;
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      fontFamily: getComputedStyle(document.documentElement).getPropertyValue('--sans').trim(),
+    });
+
+    for (const [index, block] of blocks.entries()) {
+      const definition = block.querySelector('code')?.textContent?.trim();
+      if (!definition) continue;
+
+      try {
+        const { svg, bindFunctions } = await mermaid.render(`project-mermaid-${index}`, definition);
+        const diagram = document.createElement('div');
+        diagram.className = 'project-diagram';
+        diagram.innerHTML = svg;
+        block.replaceWith(diagram);
+        bindFunctions?.(diagram);
+      } catch (error) {
+        console.warn('Could not render Mermaid diagram:', error);
+      }
+    }
+  }
+
+  renderDiagrams().catch((error) => console.warn('Could not load Mermaid:', error));
+</script>
+
 <style>
   .back { text-decoration: none; }
   .back:hover { color: var(--ink); }
@@ -59,6 +92,14 @@ const { Content, data } = project;
   .hero-fig .plate { aspect-ratio: 16 / 9; }
   .hero-fig .plate::after { font-size: clamp(40px, 7.6vw, 70px); }
   .hero-fig img { width: 100%; border: 1px solid var(--line); }
+  .prose :global(.project-diagram) {
+    padding: clamp(12px, 3vw, 24px);
+    overflow-x: auto;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+  .prose :global(.project-diagram > svg) { display: block; height: auto; margin-inline: auto; }
   .next { display: flex; flex-direction: column; gap: 6px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); text-decoration: none; }
   .next:hover .h-serif { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
   @media (max-width: 560px) { .spec { grid-template-columns: 1fr 1fr; } }

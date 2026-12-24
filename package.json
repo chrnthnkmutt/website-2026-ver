@@ -14,7 +14,8 @@
   "dependencies": {
     "@fontsource/google-sans": "^5.3.2",
     "@fontsource/google-sans-code": "^5.3.2",
-    "astro": "^7.3.8"
+    "astro": "^7.3.8",
+    "mermaid": "^13.0.0"
   },
   "type": "module",
   "engines": {

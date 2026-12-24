@@ -59,6 +59,17 @@ Add the Thai version as `src/md/blog/th/my-post.md` (same file name). Add `draft
 
 Same idea in `src/md/projects/<lang>/`. Frontmatter: `title`, `year`, `order` (position in the list), `role`, `stack`, `tags`, `summary`, and optional `cover` (an image path such as `/projects/field-notes.jpg`, placed in `public/projects/`). Without a cover, a grid "plate" is shown.
 
+Use a `mermaid` fence in a project's Markdown body to render a diagram. Add `accTitle` and `accDescr` to give the diagram an accessible name and description.
+
+````markdown
+```mermaid
+flowchart LR
+    accTitle: Benchmark workflow
+    accDescr: Run inference and export the measurements.
+    A[Run inference] --> B[Export measurements]
+```
+````
+
 ### Portrait
 
 In `src/pages/[...lang]/about.astro`, replace the placeholder plate with `<img src="/portrait.jpg" alt="…" />` and put the photo in `public/`.
