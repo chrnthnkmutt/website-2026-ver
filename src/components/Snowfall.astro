@@ -1,0 +1,68 @@
+---
+const flakes = Array.from({ length: 36 }, (_, index) => ({
+  x: (index * 37 + 5) % 100,
+  y: (index * 23 + 3) % 100,
+  size: 2 + (index % 4),
+  duration: 8 + (index * 7) % 10,
+  drift: index % 2 === 0 ? 30 : -30,
+}));
+---
+<div class="snowfall" data-snowfall hidden aria-hidden="true">
+  {flakes.map(({ x, y, size, duration, drift }) => (
+    <span style={`--x:${x}%; --y:${y}%; --size:${size}px; --duration:${duration}s; --delay:${-duration * y / 100}s; --drift:${drift}px`}></span>
+  ))}
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-snow-toggle]');
+  const snowfall = document.querySelector<HTMLElement>('[data-snowfall]');
+  const preference = 'winter-snowfall';
+
+  if (toggle && snowfall) {
+    const render = (enabled: boolean) => {
+      snowfall.hidden = !enabled;
+      toggle.setAttribute('aria-pressed', String(enabled));
+    };
+
+    try { render(localStorage.getItem(preference) === 'on'); } catch {}
+
+    toggle.addEventListener('click', () => {
+      const enabled = snowfall.hidden;
+      render(enabled);
+      try { localStorage.setItem(preference, enabled ? 'on' : 'off'); } catch {}
+    });
+  }
+</script>
+
+<style>
+  .snowfall {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .snowfall span {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 2px 1px rgb(45 91 142 / 42%);
+    opacity: .72;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .snowfall span {
+      top: -10px;
+      animation: fall var(--duration) var(--delay) linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translate(var(--drift), calc(100vh + 20px)); }
+    }
+  }
+</style>

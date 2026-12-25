@@ -29,6 +29,9 @@ const isActive = (p: string) => bare === p || bare.startsWith(p + '/');
       <a class="lang" href={switchLang(path, lang === 'en' ? 'th' : 'en')} hreflang={lang === 'en' ? 'th' : 'en'}>
         <span class:list={{ on: lang === 'en' }}>EN</span><span class="muted"> / </span><span class:list={{ on: lang === 'th' }}>TH</span>
       </a>
+      <button class="snow-toggle" type="button" data-snow-toggle aria-pressed="false" aria-label={lang === 'th' ? 'หิมะตก' : 'Snowfall'}>
+        <span aria-hidden="true">[ ❄ ]</span>
+      </button>
       <button class="theme" type="button" data-theme-toggle data-light={t.theme.light} data-dark={t.theme.dark} aria-label="Toggle color theme">
         [ <span data-theme-label>{t.theme.light}</span> ]
       </button>
@@ -60,10 +63,12 @@ const isActive = (p: string) => bare === p || bare.startsWith(p + '/');
   .lang { text-decoration: none; color: var(--muted); }
   .lang .on { color: var(--ink); }
   .lang:hover span:not(.muted) { color: var(--ink); }
-  .theme {
+  .theme, .snow-toggle {
     font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap;
   }
-  .theme:hover { color: var(--ink); }
+  .theme:hover, .snow-toggle:hover, .snow-toggle[aria-pressed='true'] { color: var(--ink); }
+  .snow-toggle { min-width: 32px; min-height: 28px; }
+  .snow-toggle[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 4px; }
 
   .nav { margin-top: 18px; padding-bottom: 14px; position: relative; }
   .nav::before { content: ''; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; border-bottom: 1px solid var(--ink); }
@@ -77,6 +82,7 @@ const isActive = (p: string) => bare === p || bare.startsWith(p + '/');
 
   /* Phones: keep every link visible by wrapping onto a second row (a hidden scroller hid Blog and Contact). */
   @media (max-width: 560px) {
+    .bar, .tools { gap: 8px; }
     .nav ul { gap: 6px 18px; }
     .nav a { display: inline-block; padding: 4px 0; }
   }
